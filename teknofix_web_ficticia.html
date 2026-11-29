@@ -1,0 +1,2140 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TeknoFix — Reparación técnica y tecnología circular en Salamanca</title>
+  <meta name="description" content="Taller especializado en reparación electrónica, microsoldadura, dispositivos reacondicionados (REBU) y reciclaje RAEE en Av. de Portugal, Salamanca." />
+
+  <!-- Google Fonts: Orbitron (wordmark espacial) + Plus Jakarta Sans & Inter (UI de precisión) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Orbitron:wght@600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            navy: {
+              DEFAULT: '#10203E',
+              light: '#1B315A',
+              dark: '#0A1529',
+            },
+            cyanbrand: {
+              DEFAULT: '#29A5DB',
+              soft: '#EBF7FD',
+              hover: '#1F8EC0',
+            },
+            surface: '#F8FAFC',
+            hairline: '#E2E8F0',
+            slatebody: '#475569',
+            slatemuted: '#64748B',
+          },
+          fontFamily: {
+            display: ['"Plus Jakarta Sans"', 'Inter', 'sans-serif'],
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+            space: ['Orbitron', 'sans-serif'],
+          },
+          boxShadow: {
+            card: '0 1px 2px rgba(16, 32, 62, 0.04), 0 6px 20px rgba(16, 32, 62, 0.04)',
+            cardHover: '0 4px 12px rgba(16, 32, 62, 0.07), 0 14px 32px rgba(16, 32, 62, 0.08)',
+            cta: '0 2px 6px rgba(16, 32, 62, 0.16), 0 8px 18px rgba(16, 32, 62, 0.12)',
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    :root {
+      --ease-out-quint: cubic-bezier(0.22, 1, 0.36, 1);
+      --top-bar-height: 38px;
+    }
+
+    body {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      color: #10203E;
+      background-color: #FFFFFF;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      overflow-x: hidden;
+    }
+
+    .tabular-nums {
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Glassmorphism Sticky Navbar */
+    .glass-nav {
+      background: rgba(255, 255, 255, 0.78);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid rgba(226, 232, 240, 0.72);
+      transition: background 0.3s var(--ease-out-quint), box-shadow 0.3s var(--ease-out-quint);
+    }
+
+    .glass-nav.scrolled {
+      background: rgba(255, 255, 255, 0.88);
+      box-shadow: 0 4px 20px rgba(16, 32, 62, 0.05);
+    }
+
+    /* Lift micro-interactions (Emil Kowalski style) */
+    .btn-lift {
+      transition: transform 0.24s var(--ease-out-quint), box-shadow 0.24s var(--ease-out-quint), background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+    }
+    .btn-lift:hover {
+      transform: translateY(-1.5px);
+    }
+    .btn-lift:active {
+      transform: translateY(0) scale(0.985);
+    }
+
+    .card-lift {
+      transition: transform 0.28s var(--ease-out-quint), box-shadow 0.28s var(--ease-out-quint), border-color 0.24s ease;
+    }
+    .card-lift:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 4px 14px rgba(16, 32, 62, 0.06), 0 14px 30px rgba(16, 32, 62, 0.07);
+    }
+
+    /* Hero full-viewport fitting without overflow */
+    .hero-viewport {
+      min-height: calc(100vh - var(--top-bar-height));
+      padding-top: 76px; /* altura navbar fija */
+    }
+
+    /* Microchip canvas blur & luminous centered veil */
+    #circuit-canvas {
+      filter: blur(1.4px);
+      transform: scale(1.02);
+    }
+
+    .hero-radial-veil {
+      background: radial-gradient(
+        ellipse 62% 58% at 50% 50%,
+        rgba(255, 255, 255, 0.92) 0%,
+        rgba(248, 250, 252, 0.78) 46%,
+        rgba(238, 246, 252, 0.26) 82%,
+        rgba(238, 246, 252, 0.08) 100%
+      );
+    }
+
+    /* Gentle highlight ring when jumping from Top Bar to PYMEs & Estudiantes */
+    @keyframes targetPulse {
+      0% { box-shadow: 0 0 0 0 rgba(41, 165, 219, 0.35); }
+      70% { box-shadow: 0 0 0 14px rgba(41, 165, 219, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(41, 165, 219, 0); }
+    }
+    .section-pulse {
+      animation: targetPulse 1.15s var(--ease-out-quint) 2;
+    }
+
+    /* Pulsing map pin */
+    @keyframes pinPulse {
+      0% { transform: scale(1); opacity: 0.65; }
+      100% { transform: scale(2.4); opacity: 0; }
+    }
+    .pin-ripple {
+      transform-origin: center;
+      animation: pinPulse 2.2s var(--ease-out-quint) infinite;
+    }
+
+    /* Modal transitions */
+    .modal-backdrop {
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.22s var(--ease-out-quint);
+    }
+    .modal-backdrop.open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+    .modal-panel {
+      transform: translateY(10px) scale(0.98);
+      opacity: 0;
+      transition: transform 0.26s var(--ease-out-quint), opacity 0.22s var(--ease-out-quint);
+    }
+    .modal-backdrop.open .modal-panel {
+      transform: translateY(0) scale(1);
+      opacity: 1;
+    }
+
+    /* Toast slide-in */
+    .toast-item {
+      animation: toastIn 0.3s var(--ease-out-quint) forwards;
+    }
+    @keyframes toastIn {
+      from { opacity: 0; transform: translateY(12px) scale(0.97); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    /* Print styling for European Repair Form */
+    @media print {
+      body * { visibility: hidden; }
+      #eu-form-printable, #eu-form-printable * { visibility: visible; }
+      #eu-form-printable {
+        position: fixed;
+        inset: 0;
+        background: white;
+        padding: 24px;
+        width: 100%;
+        box-shadow: none !important;
+      }
+      .no-print { display: none !important; }
+    }
+  </style>
+</head>
+<body class="bg-white text-navy selection:bg-cyanbrand/20 selection:text-navy">
+
+  <!-- ===================================================================== -->
+  <!-- 0. BARRA SUPERIOR DE ANUNCIO (Descartable, enlace directo a Ofertas)  -->
+  <!-- ===================================================================== -->
+  <div id="top-announcement-bar" class="relative z-50 bg-navy text-white border-b border-white/10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 min-h-[38px] py-1.5 flex items-center justify-center gap-x-3 gap-y-1 flex-wrap text-xs sm:text-[13px] pr-10">
+      <span class="text-slate-200 font-medium tracking-tight text-center">
+        🎓 Ventajas para estudiantes universitarios y mantenimiento prioritario para PYMEs en Salamanca
+      </span>
+      <a href="#ofertas-pymes"
+         onclick="highlightOffersSection(event)"
+         class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-cyanbrand/20 hover:bg-cyanbrand/30 text-[#7AD6FC] font-semibold border border-cyanbrand/40 transition-colors">
+        Ver ofertas <span aria-hidden="true">→</span>
+      </a>
+      <button type="button"
+              onclick="dismissTopBar()"
+              aria-label="Cerrar aviso"
+              class="absolute right-3 top-1/2 -translate-y-1/2 p-1.5 rounded-md text-slate-400 hover:text-white hover:bg-white/10 transition-colors">
+        <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+          <path d="M18 6L6 18M6 6l12 12" />
+        </svg>
+      </button>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- 1. CABECERA TRANSLÚCIDA FIJA (Glassmorphism)                          -->
+  <!-- ===================================================================== -->
+  <header id="main-navbar" class="sticky top-0 z-40 glass-nav">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="h-[68px] flex items-center justify-between gap-4">
+
+        <!-- Logotipo SVG oficial: Tekn[o]Fix (engranaje cian + llave inglesa blanca) -->
+        <a href="#inicio" class="flex items-center shrink-0 focus:outline-none focus-visible:ring-2 focus-visible:ring-cyanbrand rounded-lg py-1" aria-label="TeknoFix Inicio">
+          <span class="font-display font-extrabold text-[26px] tracking-[-0.03em] text-navy leading-none">Tekno<span class="text-cyanbrand">Fix</span></span>
+        </a>
+
+        <!-- Navegación central (5 secciones del Sitemap) -->
+        <nav class="hidden lg:flex items-center gap-1" aria-label="Navegación principal">
+          <a href="#reparaciones" class="px-3 py-2 text-sm font-medium text-slatebody hover:text-navy rounded-lg hover:bg-navy/[0.04] transition-colors">Reparaciones</a>
+          <a href="#tienda-rebu" class="px-3 py-2 text-sm font-medium text-slatebody hover:text-navy rounded-lg hover:bg-navy/[0.04] transition-colors">Tienda REBU</a>
+          <a href="#reciclaje" class="px-3 py-2 text-sm font-medium text-slatebody hover:text-navy rounded-lg hover:bg-navy/[0.04] transition-colors">Reciclaje RAEE</a>
+          <a href="#ofertas-pymes" class="px-3 py-2 text-sm font-medium text-slatebody hover:text-navy rounded-lg hover:bg-navy/[0.04] transition-colors">PYMEs y Estudiantes</a>
+          <a href="#contacto" class="px-3 py-2 text-sm font-medium text-slatebody hover:text-navy rounded-lg hover:bg-navy/[0.04] transition-colors">Contacto</a>
+        </nav>
+
+        <!-- Botones de acción derecha -->
+        <div class="hidden sm:flex items-center gap-2.5">
+          <button type="button"
+                  onclick="openSatModal()"
+                  class="btn-lift inline-flex items-center gap-2 px-4 py-2 text-sm font-semibold text-navy bg-white/80 hover:bg-white border border-navy/25 hover:border-navy rounded-xl">
+            <span class="w-1.5 h-1.5 rounded-full bg-cyanbrand"></span>
+            Seguimiento SAT
+          </button>
+          <a href="#reparaciones"
+             class="btn-lift inline-flex items-center px-4 py-2 text-sm font-semibold text-white bg-navy hover:bg-navy-light rounded-xl shadow-cta">
+            Pedir presupuesto
+          </a>
+        </div>
+
+        <!-- Botón menú móvil -->
+        <button type="button"
+                id="mobile-menu-btn"
+                onclick="toggleMobileMenu()"
+                aria-label="Abrir menú"
+                aria-expanded="false"
+                class="lg:hidden p-2.5 rounded-xl border border-hairline bg-white/90 text-navy hover:bg-surface transition-colors">
+          <svg id="menu-icon-open" class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <path d="M4 7h16M4 12h16M4 17h16" />
+          </svg>
+          <svg id="menu-icon-close" class="w-5 h-5 hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <path d="M6 6l12 12M18 6l-12 12" />
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Menú desplegable móvil -->
+    <div id="mobile-menu" class="hidden lg:hidden border-t border-hairline bg-white/95 backdrop-blur-xl">
+      <div class="max-w-7xl mx-auto px-4 py-4 space-y-1.5">
+        <a href="#reparaciones" onclick="closeMobileMenu()" class="block px-3.5 py-2.5 rounded-xl text-sm font-medium text-navy hover:bg-surface">Reparaciones</a>
+        <a href="#tienda-rebu" onclick="closeMobileMenu()" class="block px-3.5 py-2.5 rounded-xl text-sm font-medium text-navy hover:bg-surface">Tienda REBU</a>
+        <a href="#reciclaje" onclick="closeMobileMenu()" class="block px-3.5 py-2.5 rounded-xl text-sm font-medium text-navy hover:bg-surface">Reciclaje RAEE</a>
+        <a href="#ofertas-pymes" onclick="closeMobileMenu()" class="block px-3.5 py-2.5 rounded-xl text-sm font-medium text-navy hover:bg-surface">PYMEs y Estudiantes</a>
+        <a href="#contacto" onclick="closeMobileMenu()" class="block px-3.5 py-2.5 rounded-xl text-sm font-medium text-navy hover:bg-surface">Contacto</a>
+        <div class="pt-3 mt-2 border-t border-hairline flex flex-col sm:hidden gap-2.5">
+          <button type="button" onclick="closeMobileMenu(); openSatModal();" class="w-full py-2.5 px-4 text-sm font-semibold text-navy bg-white border border-navy/25 rounded-xl">
+            Seguimiento SAT
+          </button>
+          <a href="#reparaciones" onclick="closeMobileMenu()" class="w-full text-center py-2.5 px-4 text-sm font-semibold text-white bg-navy rounded-xl">
+            Pedir presupuesto
+          </a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- ===================================================================== -->
+    <!-- 2. HERO A PANTALLA COMPLETA (100vh) + CIRCUITO MICROCHIP ANIMADO      -->
+    <!-- ===================================================================== -->
+    <section id="inicio" class="relative hero-viewport flex items-center justify-center overflow-hidden bg-gradient-to-b from-[#F8FAFC] via-[#F2F8FD] to-[#EEF6FC] border-b border-hairline -mt-[68px]">
+      <!-- Lienzo HTML5 de circuito PCB / microchip animado -->
+      <canvas id="circuit-canvas" class="absolute inset-0 w-full h-full pointer-events-none" aria-hidden="true"></canvas>
+
+      <!-- Velo radial blanco centrado para máxima legibilidad del texto -->
+      <div class="absolute inset-0 hero-radial-veil pointer-events-none" aria-hidden="true"></div>
+
+      <!-- Contenido principal centrado -->
+      <div class="relative z-10 max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16 text-center">
+        <!-- Línea 1: Wordmark espacial TEKNOFIX -->
+        <div class="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-white/85 border border-cyanbrand/25 shadow-sm backdrop-blur-sm mb-6">
+          <span class="relative flex h-2 w-2">
+            <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-cyanbrand opacity-75"></span>
+            <span class="relative inline-flex rounded-full h-2 w-2 bg-cyanbrand"></span>
+          </span>
+          <span class="font-space font-semibold text-[0.95rem] sm:text-[1.08rem] uppercase tracking-[0.22em] text-cyanbrand pl-[0.12em]">
+            TEKNOFIX
+          </span>
+        </div>
+
+        <!-- Línea 2: Eslogan protagonista -->
+        <h1 class="font-display font-extrabold text-navy tracking-[-0.03em] leading-[1.08] text-[clamp(2.2rem,4.8vw,3.75rem)] max-w-3xl mx-auto">
+          Reparamos con precisión, renovamos con conciencia
+        </h1>
+
+        <!-- Línea 3: Subtítulo operativo Salamanca -->
+        <p class="mt-5 sm:mt-6 text-slatebody text-base sm:text-[1.125rem] leading-relaxed max-w-[620px] mx-auto">
+          Taller especializado en Av. de Portugal, Salamanca. Presupuesto transparente y garantía real.
+        </p>
+
+        <!-- Línea 4: Doble llamada a la acción -->
+        <div class="mt-8 sm:mt-9 flex flex-col sm:flex-row items-center justify-center gap-3.5">
+          <a href="#reparaciones"
+             class="btn-lift w-full sm:w-auto inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-xl bg-navy hover:bg-navy-light text-white font-semibold text-[15px] shadow-cta">
+            Reparar mi dispositivo
+            <svg class="w-4 h-4 opacity-80" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M5 12h14M13 5l7 7-7 7" />
+            </svg>
+          </a>
+          <a href="#tienda-rebu"
+             class="btn-lift w-full sm:w-auto inline-flex items-center justify-center px-7 py-3.5 rounded-xl bg-white hover:bg-surface text-navy font-semibold text-[15px] border border-[#CBD5E1] hover:border-navy/40 shadow-sm">
+            Explorar tienda REBU
+          </a>
+        </div>
+
+        <!-- Línea 5: Tres insignias minimalistas de confianza -->
+        <div class="mt-10 sm:mt-12 pt-6 border-t border-navy/[0.07] inline-flex flex-wrap items-center justify-center gap-x-8 gap-y-3 text-sm font-medium text-navy">
+          <div class="flex items-center gap-2">
+            <svg class="w-4.5 h-4.5 text-cyanbrand shrink-0" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+              <path d="M9 12l2 2 4-4" />
+            </svg>
+            <span>Garantía de 1 año</span>
+          </div>
+          <div class="flex items-center gap-2">
+            <svg class="w-4.5 h-4.5 text-cyanbrand shrink-0" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="9" />
+              <path d="M12 7v5l3 2" />
+            </svg>
+            <span>Entrega en 1–4 días</span>
+          </div>
+          <div class="flex items-center gap-2">
+            <svg class="w-4.5 h-4.5 text-cyanbrand shrink-0" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M7 19H4.815a1.83 1.83 0 0 1-1.57-.881 1.785 1.785 0 0 1-.004-1.784L7.196 9.5" />
+              <path d="M11 19h8.2a1.8 1.8 0 0 0 1.55-.89 1.78 1.78 0 0 0 0-1.78l-1.95-3.33" />
+              <path d="M14 4.5l-1.85-3.17a1.8 1.8 0 0 0-3.1 0L6.9 5" />
+              <path d="M14 19l-2 2-2-2" />
+            </svg>
+            <span>Reciclaje RAEE</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- 3. BLOQUE 3: PRESUPUESTADOR INTERACTIVO DUAL Y FORMULARIO EUROPEO     -->
+    <!-- ===================================================================== -->
+    <section id="reparaciones" class="py-20 sm:py-24 bg-white scroll-mt-16">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <!-- Cabecera concisa -->
+        <div class="max-w-2xl mb-12">
+          <span class="inline-block text-xs font-bold uppercase tracking-[0.14em] text-cyanbrand mb-2.5">Taller Digital</span>
+          <h2 class="font-display font-bold text-3xl sm:text-4xl tracking-[-0.025em] text-navy">
+            Presupuesto transparente al instante
+          </h2>
+          <p class="mt-3 text-slatebody text-base">
+            Compara pieza original y compatible certificado con validez vinculante de 30 días.
+          </p>
+        </div>
+
+        <!-- Layout de dos columnas -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+          <!-- Columna izquierda: Controles segmentados -->
+          <div class="lg:col-span-5 bg-surface border border-hairline rounded-2xl p-6 space-y-6">
+            <!-- Selector de dispositivo -->
+            <div>
+              <label class="block text-xs font-semibold uppercase tracking-wider text-slatemuted mb-3">
+                1. Tipo de dispositivo
+              </label>
+              <div id="device-selector" class="grid grid-cols-2 gap-2.5" role="radiogroup" aria-label="Tipo de dispositivo">
+                <!-- Generado dinámicamente por JS -->
+              </div>
+            </div>
+
+            <!-- Selector de avería -->
+            <div>
+              <label class="block text-xs font-semibold uppercase tracking-wider text-slatemuted mb-3">
+                2. Avería o intervención
+              </label>
+              <div id="fault-selector" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5" role="radiogroup" aria-label="Avería">
+                <!-- Generado dinámicamente por JS -->
+              </div>
+            </div>
+
+            <!-- Interruptor descuento TeknoPuntos / Universitario -->
+            <div class="pt-4 border-t border-hairline flex items-center justify-between gap-4">
+              <div>
+                <p class="text-sm font-semibold text-navy">Descuento TeknoPuntos / Universitario</p>
+                <p class="text-xs text-slatemuted mt-0.5">Aplica un -10 % sobre el presupuesto estimado</p>
+              </div>
+              <button type="button"
+                      id="discount-toggle"
+                      role="switch"
+                      aria-checked="false"
+                      onclick="toggleDiscount()"
+                      class="relative inline-flex h-6 w-11 shrink-0 cursor-pointer rounded-full border-2 border-transparent bg-slate-300 transition-colors duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-cyanbrand">
+                <span id="discount-knob" class="pointer-events-none inline-block h-5 w-5 transform rounded-full bg-white shadow transition duration-200 translate-x-0"></span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Columna derecha: Tarjeta comparativa dual en vivo -->
+          <div class="lg:col-span-7 bg-white border border-hairline rounded-2xl p-6 sm:p-7 shadow-card">
+            <div class="flex flex-wrap items-center justify-between gap-2 pb-5 mb-6 border-b border-hairline">
+              <div>
+                <p class="text-xs font-semibold uppercase tracking-wider text-slatemuted">Cotización dual estimada</p>
+                <h3 id="quote-summary-title" class="font-display font-bold text-lg text-navy mt-0.5">
+                  Smartphone · Cambio de pantalla
+                </h3>
+              </div>
+              <span id="quote-discount-pill" class="hidden inline-flex items-center px-2.5 py-1 rounded-full text-xs font-semibold bg-cyanbrand-soft text-cyanbrand border border-cyanbrand/30">
+                -10 % aplicado
+              </span>
+            </div>
+
+            <!-- Dos tarjetas comparativas lado a lado -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <!-- Tarjeta A: Pieza Original -->
+              <div class="rounded-xl border border-hairline bg-surface/60 p-5 flex flex-col justify-between">
+                <div>
+                  <div class="flex items-center justify-between gap-2">
+                    <span id="card-a-label" class="text-sm font-bold text-navy">Pieza Original (Service Pack)</span>
+                  </div>
+                  <div class="mt-4 flex items-baseline gap-2">
+                    <span id="price-original" class="font-display font-extrabold text-3xl sm:text-4xl text-navy tabular-nums">129 €</span>
+                    <span id="price-original-old" class="hidden text-sm text-slatemuted line-through tabular-nums"></span>
+                  </div>
+                  <p id="time-original" class="mt-1.5 text-xs font-medium text-slatemuted">Plazo: 1–2 días laborables</p>
+
+                  <ul class="mt-5 space-y-2.5 text-xs text-slatebody">
+                    <li class="flex items-center gap-2">
+                      <svg class="w-4 h-4 text-navy/70 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg>
+                      <span>Certificación CE / RoHS</span>
+                    </li>
+                    <li class="flex items-center gap-2">
+                      <svg class="w-4 h-4 text-navy/70 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg>
+                      <span>Garantía TeknoFix 1 año</span>
+                    </li>
+                    <li class="flex items-center gap-2">
+                      <svg class="w-4 h-4 text-navy/70 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg>
+                      <span id="card-a-extra">Recambio oficial fabricante</span>
+                    </li>
+                  </ul>
+                </div>
+              </div>
+
+              <!-- Tarjeta B: Compatible Certificado (Destacada) -->
+              <div class="relative rounded-xl border-2 border-cyanbrand bg-cyanbrand-soft/35 p-5 flex flex-col justify-between">
+                <span class="absolute -top-2.5 right-4 px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-cyanbrand text-white tracking-wide shadow-sm">
+                  Ahorro recomendado
+                </span>
+                <div>
+                  <div class="flex items-center justify-between gap-2">
+                    <span id="card-b-label" class="text-sm font-bold text-navy">Compatible Certificado</span>
+                  </div>
+                  <div class="mt-4 flex items-baseline gap-2">
+                    <span id="price-compatible" class="font-display font-extrabold text-3xl sm:text-4xl text-navy tabular-nums">89 €</span>
+                    <span id="price-compatible-old" class="hidden text-sm text-slatemuted line-through tabular-nums"></span>
+                  </div>
+                  <p id="time-compatible" class="mt-1.5 text-xs font-medium text-navy/75">Plazo: 1–2 días laborables</p>
+
+                  <ul class="mt-5 space-y-2.5 text-xs text-slatebody">
+                    <li class="flex items-center gap-2">
+                      <svg class="w-4 h-4 text-cyanbrand shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M20 6L9 17l-5-5"/></svg>
+                      <span>Certificación CE / RoHS</span>
+                    </li>
+                    <li class="flex items-center gap-2">
+                      <svg class="w-4 h-4 text-cyanbrand shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M20 6L9 17l-5-5"/></svg>
+                      <span>Garantía TeknoFix 1 año</span>
+                    </li>
+                    <li class="flex items-center gap-2">
+                      <svg class="w-4 h-4 text-cyanbrand shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M20 6L9 17l-5-5"/></svg>
+                      <span id="card-b-extra">Ahorro directo sin perder fiabilidad</span>
+                    </li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+
+            <!-- Pie de tarjeta con Formulario Europeo y acciones -->
+            <div class="mt-6 pt-5 border-t border-hairline flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+              <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-lg bg-surface border border-hairline text-xs font-medium text-navy">
+                <svg class="w-4 h-4 text-cyanbrand shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="3" y="4" width="18" height="18" rx="2" />
+                  <path d="M16 2v4M8 2v4M3 10h18" />
+                </svg>
+                <span>Formulario Europeo de Reparación · Validez 30 días</span>
+              </div>
+
+              <div class="flex flex-wrap items-center gap-2.5">
+                <button type="button"
+                        onclick="openEuFormModal()"
+                        class="btn-lift flex-1 sm:flex-none px-4 py-2.5 rounded-xl border border-[#CBD5E1] bg-white hover:bg-surface text-navy text-xs sm:text-sm font-semibold">
+                  Generar Formulario Europeo
+                </button>
+                <button type="button"
+                        onclick="openBookingModal('Particular')"
+                        class="btn-lift flex-1 sm:flex-none px-4 py-2.5 rounded-xl bg-navy hover:bg-navy-light text-white text-xs sm:text-sm font-semibold shadow-sm">
+                  Reservar cita en taller
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- 4A. BLOQUE 4: TIENDA REACONDICIONADOS (REBU)                          -->
+    <!-- ===================================================================== -->
+    <section id="tienda-rebu" class="py-20 sm:py-24 bg-surface border-t border-hairline scroll-mt-16">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
+          <div class="max-w-xl">
+            <span class="inline-block text-xs font-bold uppercase tracking-[0.14em] text-cyanbrand mb-2.5">Economía Circular · Régimen REBU</span>
+            <h2 class="font-display font-bold text-3xl sm:text-4xl tracking-[-0.025em] text-navy">
+              Dispositivos reacondicionados certificados
+            </h2>
+          </div>
+
+          <!-- Filtros de categoría -->
+          <div id="rebu-filters" class="inline-flex flex-wrap gap-2" role="tablist" aria-label="Filtrar dispositivos REBU">
+            <button type="button" onclick="filterProducts('Todos')" data-cat="Todos" class="rebu-filter-btn px-4 py-2 rounded-xl text-sm font-semibold bg-navy text-white transition-colors">Todos</button>
+            <button type="button" onclick="filterProducts('Smartphones')" data-cat="Smartphones" class="rebu-filter-btn px-4 py-2 rounded-xl text-sm font-semibold bg-white text-slatebody border border-hairline hover:border-navy/30 transition-colors">Smartphones</button>
+            <button type="button" onclick="filterProducts('Portátiles')" data-cat="Portátiles" class="rebu-filter-btn px-4 py-2 rounded-xl text-sm font-semibold bg-white text-slatebody border border-hairline hover:border-navy/30 transition-colors">Portátiles</button>
+            <button type="button" onclick="filterProducts('Tablets')" data-cat="Tablets" class="rebu-filter-btn px-4 py-2 rounded-xl text-sm font-semibold bg-white text-slatebody border border-hairline hover:border-navy/30 transition-colors">Tablets</button>
+          </div>
+        </div>
+
+        <!-- Cuadrícula de productos -->
+        <div id="rebu-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+          <!-- Renderizado por JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- 4B. CALCULADORA CIRCULAR RAEE Y TEKNOPUNTOS                           -->
+    <!-- ===================================================================== -->
+    <section id="reciclaje" class="py-16 sm:py-20 bg-white border-t border-hairline scroll-mt-16">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="bg-surface border border-hairline rounded-2xl p-6 sm:p-9 shadow-card">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+            <!-- Izquierda: Contadores interactivos -->
+            <div class="lg:col-span-6 space-y-5">
+              <div>
+                <span class="inline-block text-xs font-bold uppercase tracking-[0.14em] text-cyanbrand mb-2">Reciclaje RAEE · TeknoPuntos</span>
+                <h2 class="font-display font-bold text-2xl sm:text-3xl tracking-[-0.02em] text-navy">
+                  Calcula tu impacto circular
+                </h2>
+                <p class="mt-2 text-sm text-slatebody">
+                  Selecciona los dispositivos en desuso que quieras entregar en tienda.
+                </p>
+              </div>
+
+              <div id="raee-steppers" class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <!-- Generado dinámicamente por JS -->
+              </div>
+            </div>
+
+            <!-- Derecha: Panel KPI en tiempo real -->
+            <div class="lg:col-span-6">
+              <div class="bg-white border border-hairline rounded-2xl p-5 sm:p-6">
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                  <div class="p-4 rounded-xl bg-surface border border-hairline/80">
+                    <p class="text-xs font-medium text-slatemuted">Residuos evitados</p>
+                    <p id="kpi-ewaste" class="mt-2 font-display font-extrabold text-2xl text-navy tabular-nums">0,18 kg</p>
+                    <p class="mt-1 text-[11px] text-slatemuted">e-waste valorizado</p>
+                  </div>
+
+                  <div class="p-4 rounded-xl bg-surface border border-hairline/80">
+                    <p class="text-xs font-medium text-slatemuted">CO₂ ahorrado</p>
+                    <p id="kpi-co2" class="mt-2 font-display font-extrabold text-2xl text-navy tabular-nums">55 kg</p>
+                    <p class="mt-1 text-[11px] text-slatemuted">emisiones evitadas</p>
+                  </div>
+
+                  <div class="p-4 rounded-xl bg-cyanbrand-soft/60 border border-cyanbrand/30">
+                    <p class="text-xs font-semibold text-navy">TeknoPuntos</p>
+                    <p id="kpi-points" class="mt-2 font-display font-extrabold text-2xl text-cyanbrand tabular-nums">150 pts</p>
+                    <p id="kpi-euro" class="mt-1 text-[11px] font-semibold text-navy tabular-nums">= 15 € en descuento</p>
+                  </div>
+                </div>
+
+                <div class="mt-5 pt-4 border-t border-hairline flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                  <p class="text-xs text-slatemuted flex items-center gap-1.5">
+                    <svg class="w-4 h-4 text-cyanbrand shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+                    Entrega certificada en punto RAEE · Av. de Portugal, Salamanca
+                  </p>
+                  <button type="button"
+                          onclick="openBookingModal('Entrega RAEE')"
+                          class="btn-lift shrink-0 px-4 py-2 rounded-xl bg-navy hover:bg-navy-light text-white text-xs font-semibold">
+                    Entregar en tienda
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- 4C. SOLUCIONES PARA PYMES Y ESTUDIANTES (Destino de barra superior)   -->
+    <!-- ===================================================================== -->
+    <section id="ofertas-pymes" class="py-16 sm:py-20 bg-surface border-t border-hairline scroll-mt-20">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="max-w-xl mb-10">
+          <span class="inline-block text-xs font-bold uppercase tracking-[0.14em] text-cyanbrand mb-2.5">Ventajas Locales</span>
+          <h2 class="font-display font-bold text-3xl sm:text-4xl tracking-[-0.025em] text-navy">
+            Soluciones para estudiantes y PYMEs
+          </h2>
+        </div>
+
+        <div id="offers-cards-wrap" class="grid grid-cols-1 md:grid-cols-2 gap-6 rounded-2xl transition-shadow">
+          <!-- Tarjeta 1: Estudiantes Universitarios -->
+          <div class="card-lift bg-white border border-hairline rounded-2xl p-7 flex flex-col justify-between shadow-card">
+            <div>
+              <div class="w-11 h-11 rounded-xl bg-cyanbrand-soft border border-cyanbrand/20 flex items-center justify-center text-cyanbrand mb-5">
+                <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M22 10v6M2 10l10-5 10 5-10 5z" />
+                  <path d="M6 12v5c3 3 9 3 12 0v-5" />
+                </svg>
+              </div>
+              <div class="flex items-center justify-between gap-2">
+                <h3 class="font-display font-bold text-xl text-navy">Estudiantes Universitarios</h3>
+                <span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-cyanbrand-soft text-cyanbrand">-10 % directo</span>
+              </div>
+              <p class="mt-3 text-slatebody text-sm leading-relaxed">
+                10 % de descuento en reparaciones presentando carné universitario (USAL / UPSA) y diagnóstico prioritario.
+              </p>
+            </div>
+            <div class="mt-6 pt-5 border-t border-hairline">
+              <button type="button"
+                      onclick="openBookingModal('Estudiante Universitario (USAL / UPSA)')"
+                      class="btn-lift inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-navy hover:bg-navy-light text-white text-sm font-semibold">
+                Solicitar tarifa estudiante
+                <span aria-hidden="true">→</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Tarjeta 2: PYMEs de Salamanca -->
+          <div class="card-lift bg-white border border-hairline rounded-2xl p-7 flex flex-col justify-between shadow-card">
+            <div>
+              <div class="w-11 h-11 rounded-xl bg-navy/[0.06] border border-navy/10 flex items-center justify-center text-navy mb-5">
+                <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="3" y="4" width="18" height="16" rx="2" />
+                  <path d="M7 8h4M7 12h10M7 16h6" />
+                </svg>
+              </div>
+              <div class="flex items-center justify-between gap-2">
+                <h3 class="font-display font-bold text-xl text-navy">PYMEs de Salamanca</h3>
+                <span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-navy/[0.07] text-navy">Prioridad &lt;24 h</span>
+              </div>
+              <p class="mt-3 text-slatebody text-sm leading-relaxed">
+                Mantenimiento técnico preferente, presupuesto dual en &lt;24 h y facturación adaptada (IVA / REBU).
+              </p>
+            </div>
+            <div class="mt-6 pt-5 border-t border-hairline">
+              <button type="button"
+                      onclick="openBookingModal('PYME Salamanca')"
+                      class="btn-lift inline-flex items-center gap-2 px-5 py-2.5 rounded-xl border border-navy/25 bg-white hover:bg-surface text-navy text-sm font-semibold">
+                Activar plan PYME
+                <span aria-hidden="true">→</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- 5. BLOQUE 5: PROCESO DE TALLER (4 PASOS) Y UBICACIÓN SALAMANCA        -->
+    <!-- ===================================================================== -->
+    <section id="contacto" class="py-20 sm:py-24 bg-white border-t border-hairline scroll-mt-16">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+        <!-- Franja de proceso operativo en 4 pasos -->
+        <div class="mb-16">
+          <div class="text-center max-w-xl mx-auto mb-10">
+            <span class="inline-block text-xs font-bold uppercase tracking-[0.14em] text-cyanbrand mb-2">Método Operativo SAT</span>
+            <h2 class="font-display font-bold text-2xl sm:text-3xl tracking-[-0.02em] text-navy">
+              Tu dispositivo listo en 4 pasos claros
+            </h2>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+            <!-- Paso 1 -->
+            <div class="relative bg-surface border border-hairline rounded-2xl p-5">
+              <div class="w-10 h-10 rounded-xl bg-white border border-hairline flex items-center justify-center text-cyanbrand mb-4 shadow-sm">
+                <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="6" y="2" width="12" height="20" rx="2" />
+                  <path d="M12 18h.01" />
+                </svg>
+              </div>
+              <h3 class="font-display font-bold text-base text-navy">1. Recepción</h3>
+              <p class="mt-1 text-xs font-semibold text-cyanbrand">15–20 min</p>
+              <p class="mt-1 text-xs text-slatebody">Registro en sistema SAT</p>
+            </div>
+
+            <!-- Paso 2 -->
+            <div class="relative bg-surface border border-hairline rounded-2xl p-5">
+              <div class="w-10 h-10 rounded-xl bg-white border border-hairline flex items-center justify-center text-cyanbrand mb-4 shadow-sm">
+                <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="11" cy="11" r="7" />
+                  <path d="M21 21l-4.35-4.35M8 11h2l1-2 1.5 4 1-2h1.5" />
+                </svg>
+              </div>
+              <h3 class="font-display font-bold text-base text-navy">2. Diagnóstico</h3>
+              <p class="mt-1 text-xs font-semibold text-cyanbrand">45 min – 2 h</p>
+              <p class="mt-1 text-xs text-slatebody">Evaluación técnica</p>
+            </div>
+
+            <!-- Paso 3 -->
+            <div class="relative bg-surface border border-hairline rounded-2xl p-5">
+              <div class="w-10 h-10 rounded-xl bg-white border border-hairline flex items-center justify-center text-cyanbrand mb-4 shadow-sm">
+                <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z" />
+                </svg>
+              </div>
+              <h3 class="font-display font-bold text-base text-navy">3. Reparación</h3>
+              <p class="mt-1 text-xs font-semibold text-cyanbrand">2 h – 3 días</p>
+              <p class="mt-1 text-xs text-slatebody">Recambio o microsoldadura</p>
+            </div>
+
+            <!-- Paso 4 -->
+            <div class="relative bg-surface border border-hairline rounded-2xl p-5">
+              <div class="w-10 h-10 rounded-xl bg-white border border-hairline flex items-center justify-center text-cyanbrand mb-4 shadow-sm">
+                <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="12" cy="12" r="9" />
+                  <path d="M9 12l2 2 4-4" />
+                </svg>
+              </div>
+              <h3 class="font-display font-bold text-base text-navy">4. Control de calidad</h3>
+              <p class="mt-1 text-xs font-semibold text-cyanbrand">30 min – 1 h</p>
+              <p class="mt-1 text-xs text-slatebody">Testeo integral y entrega</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Tarjeta de Taller Local + Mapa SVG interactivo de Salamanca -->
+        <div class="bg-surface border border-hairline rounded-2xl overflow-hidden shadow-card">
+          <div class="grid grid-cols-1 lg:grid-cols-12">
+            <!-- Datos del taller -->
+            <div class="lg:col-span-5 p-7 sm:p-9 flex flex-col justify-between bg-white border-b lg:border-b-0 lg:border-r border-hairline">
+              <div>
+                <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-cyanbrand-soft text-cyanbrand text-xs font-bold mb-4">
+                  Ciclo habitual: 1–4 días laborables
+                </span>
+                <h3 class="font-display font-bold text-2xl text-navy">
+                  Taller físico en Salamanca
+                </h3>
+                <p class="mt-2 text-sm text-slatebody">
+                  Av. de Portugal, 37005 Salamanca
+                </p>
+
+                <dl class="mt-6 space-y-3.5 text-sm">
+                  <div class="flex items-start gap-3">
+                    <svg class="w-4.5 h-4.5 text-cyanbrand mt-0.5 shrink-0" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+                    <div>
+                      <dt class="sr-only">Teléfono</dt>
+                      <dd class="font-medium text-navy">+34 923 48 12 60</dd>
+                    </div>
+                  </div>
+                  <div class="flex items-start gap-3">
+                    <svg class="w-4.5 h-4.5 text-cyanbrand mt-0.5 shrink-0" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M22 7l-10 6L2 7"/></svg>
+                    <div>
+                      <dt class="sr-only">Correo electrónico</dt>
+                      <dd class="font-medium text-navy">hola@teknofix.es</dd>
+                    </div>
+                  </div>
+                  <div class="flex items-start gap-3">
+                    <svg class="w-4.5 h-4.5 text-cyanbrand mt-0.5 shrink-0" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+                    <div>
+                      <dt class="sr-only">Horario</dt>
+                      <dd class="text-slatebody">L–V · 9:30–14:00 / 16:30–20:00</dd>
+                    </div>
+                  </div>
+                </dl>
+              </div>
+
+              <div class="mt-8 pt-6 border-t border-hairline flex flex-wrap gap-3">
+                <button type="button"
+                        onclick="openBookingModal('Cita en taller')"
+                        class="btn-lift px-5 py-2.5 rounded-xl bg-navy hover:bg-navy-light text-white text-sm font-semibold shadow-sm">
+                  Pedir cita previa
+                </button>
+                <button type="button"
+                        onclick="openSatModal()"
+                        class="btn-lift px-4 py-2.5 rounded-xl border border-hairline bg-surface hover:bg-white text-navy text-sm font-semibold">
+                  Consultar orden SAT
+                </button>
+              </div>
+            </div>
+
+            <!-- Mini-mapa vectorial interactivo de Av. de Portugal, Salamanca -->
+            <div class="lg:col-span-7 relative min-h-[300px] sm:min-h-[340px] bg-[#EEF5FB] overflow-hidden">
+              <svg id="salamanca-map" class="w-full h-full min-h-[300px] sm:min-h-[340px] block" viewBox="0 0 700 360" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Mapa de localización de TeknoFix en Avenida de Portugal, Salamanca">
+                <!-- Fondo urbano -->
+                <rect width="700" height="360" fill="#F1F6FB" />
+
+                <!-- Manzanas urbanas suaves -->
+                <g fill="#E6EFF8">
+                  <rect x="40" y="25" width="130" height="80" rx="6" />
+                  <rect x="195" y="25" width="140" height="75" rx="6" />
+                  <rect x="360" y="25" width="145" height="72" rx="6" />
+                  <rect x="530" y="25" width="135" height="80" rx="6" />
+                  <rect x="40" y="135" width="130" height="85" rx="6" />
+                  <rect x="195" y="132" width="140" height="90" rx="6" />
+                  <rect x="360" y="130" width="145" height="92" rx="6" />
+                  <rect x="530" y="135" width="135" height="88" rx="6" />
+                  <rect x="50" y="250" width="150" height="85" rx="6" />
+                  <rect x="230" y="250" width="160" height="85" rx="6" />
+                  <rect x="420" y="250" width="240" height="85" rx="6" />
+                </g>
+
+                <!-- Zonas verdes sutiles (Plaza del Oeste / parques próximos) -->
+                <circle cx="115" cy="292" r="34" fill="#DDF0EC" stroke="#BFE2DA" stroke-width="1.5" />
+                <text x="115" y="296" text-anchor="middle" fill="#547D75" font-size="9.5" font-family="Inter, sans-serif" font-weight="600">Plaza del Oeste</text>
+
+                <rect x="550" y="264" width="95" height="58" rx="12" fill="#DDF0EC" stroke="#BFE2DA" stroke-width="1.5" />
+                <text x="597" y="297" text-anchor="middle" fill="#547D75" font-size="9.5" font-family="Inter, sans-serif" font-weight="600">Alamedilla</text>
+
+                <!-- Red de calles secundarias -->
+                <g stroke="#FFFFFF" stroke-width="10" stroke-linecap="round">
+                  <line x1="182" y1="0" x2="182" y2="360" />
+                  <line x1="348" y1="0" x2="348" y2="360" />
+                  <line x1="518" y1="0" x2="518" y2="360" />
+                  <line x1="0" y1="236" x2="700" y2="236" />
+                </g>
+
+                <!-- Eje principal: Avenida de Portugal -->
+                <path d="M 0 120 Q 220 114, 380 116 T 700 124" fill="none" stroke="#FFFFFF" stroke-width="18" />
+                <path d="M 0 120 Q 220 114, 380 116 T 700 124" fill="none" stroke="#29A5DB" stroke-width="2" stroke-dasharray="6 6" opacity="0.55" />
+
+                <!-- Rotonda María Auxiliadora -->
+                <circle cx="518" cy="119" r="18" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="2" />
+                <circle cx="518" cy="119" r="7" fill="#DDF0EC" />
+
+                <!-- Etiquetas de calles -->
+                <text x="108" y="110" fill="#475569" font-size="10.5" font-family="Inter, sans-serif" font-weight="700" letter-spacing="0.03em">AV. DE PORTUGAL</text>
+                <text x="556" y="112" fill="#64748B" font-size="9.5" font-family="Inter, sans-serif" font-weight="600">P.º de la Estación</text>
+                <text x="190" y="65" fill="#64748B" font-size="9" font-family="Inter, sans-serif" font-weight="600" transform="rotate(90 190 65)">Av. Villamayor</text>
+
+                <!-- Pin pulsante TeknoFix -->
+                <g transform="translate(348, 116)" class="cursor-pointer" onclick="showToast('TeknoFix · Av. de Portugal, Salamanca (aparcamiento y carga/descarga a pie de calle)')">
+                  <circle cx="0" cy="0" r="16" fill="#29A5DB" class="pin-ripple" />
+                  <circle cx="0" cy="0" r="11" fill="#10203E" stroke="#FFFFFF" stroke-width="3" />
+                  <circle cx="0" cy="0" r="4" fill="#29A5DB" />
+
+                  <!-- Etiqueta flotante -->
+                  <g transform="translate(-62, -52)">
+                    <rect x="0" y="0" width="124" height="34" rx="8" fill="#10203E" />
+                    <text x="62" y="15" text-anchor="middle" fill="#FFFFFF" font-size="11" font-family="'Plus Jakarta Sans', sans-serif" font-weight="700">TeknoFix Taller</text>
+                    <text x="62" y="27" text-anchor="middle" fill="#7AD6FC" font-size="9" font-family="Inter, sans-serif" font-weight="500">Av. de Portugal</text>
+                  </g>
+                </g>
+              </svg>
+
+              <!-- Etiqueta inferior del mapa -->
+              <div class="absolute bottom-3 left-3 right-3 sm:right-auto flex items-center gap-2 px-3 py-1.5 rounded-lg bg-white/90 backdrop-blur-md border border-hairline text-[11px] font-medium text-navy shadow-sm">
+                <span class="w-2 h-2 rounded-full bg-cyanbrand"></span>
+                <span>Acceso directo a pie de calle · Zona universitaria y residentes</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ===================================================================== -->
+  <!-- PIE DE PÁGINA (Footer alineado con el Sitemap)                        -->
+  <!-- ===================================================================== -->
+  <footer class="bg-surface border-t border-hairline">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-8 pb-10 border-b border-hairline">
+        <!-- Marca -->
+        <div class="md:col-span-5">
+          <a href="#inicio" class="inline-flex items-center" aria-label="TeknoFix">
+            <span class="font-display font-extrabold text-2xl tracking-[-0.03em] text-navy leading-none">Tekno<span class="text-cyanbrand">Fix</span></span>
+          </a>
+          <p class="mt-3 text-sm text-slatebody max-w-xs leading-relaxed">
+            Reparamos con precisión, renovamos con conciencia. Servicio técnico, reacondicionados REBU y reciclaje RAEE en Salamanca.
+          </p>
+        </div>
+
+        <!-- 3 columnas compactas del Sitemap -->
+        <div class="md:col-span-2">
+          <h4 class="text-xs font-bold uppercase tracking-wider text-navy mb-3">Servicios</h4>
+          <ul class="space-y-2 text-sm text-slatebody">
+            <li><a href="#reparaciones" class="hover:text-navy transition-colors">Presupuestador</a></li>
+            <li><button type="button" onclick="openSatModal()" class="hover:text-navy transition-colors">Seguimiento SAT</button></li>
+            <li><a href="#tienda-rebu" class="hover:text-navy transition-colors">Tienda REBU</a></li>
+          </ul>
+        </div>
+
+        <div class="md:col-span-2">
+          <h4 class="text-xs font-bold uppercase tracking-wider text-navy mb-3">Circularidad</h4>
+          <ul class="space-y-2 text-sm text-slatebody">
+            <li><a href="#reciclaje" class="hover:text-navy transition-colors">Reciclaje RAEE</a></li>
+            <li><a href="#reciclaje" class="hover:text-navy transition-colors">TeknoPuntos</a></li>
+            <li><a href="#ofertas-pymes" class="hover:text-navy transition-colors">PYMEs y Estudiantes</a></li>
+          </ul>
+        </div>
+
+        <div class="md:col-span-3">
+          <h4 class="text-xs font-bold uppercase tracking-wider text-navy mb-3">Taller Salamanca</h4>
+          <ul class="space-y-2 text-sm text-slatebody">
+            <li>Av. de Portugal, Salamanca</li>
+            <li>+34 923 48 12 60</li>
+            <li>hola@teknofix.es</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Barra legal inferior -->
+      <div class="pt-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slatemuted">
+        <p>© 2026 TeknoFix S.L. · Todos los derechos reservados.</p>
+        <div class="flex flex-wrap items-center justify-center gap-x-3 gap-y-1">
+          <button type="button" onclick="openLegalModal('aviso')" class="hover:text-navy transition-colors">Aviso Legal</button>
+          <span aria-hidden="true">·</span>
+          <button type="button" onclick="openLegalModal('rgpd')" class="hover:text-navy transition-colors">Política de Privacidad (RGPD)</button>
+          <span aria-hidden="true">·</span>
+          <button type="button" onclick="openLegalModal('garantia')" class="hover:text-navy transition-colors">Condiciones de Garantía y REBU</button>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ===================================================================== -->
+  <!-- MODALES INTERACTIVOS (SAT, Formulario Europeo, Cita, Producto, Legal) -->
+  <!-- ===================================================================== -->
+
+  <!-- 1. MODAL SEGUIMIENTO SAT -->
+  <div id="sat-modal" class="modal-backdrop fixed inset-0 z-50 flex items-center justify-center p-4 bg-navy/45 backdrop-blur-xs" role="dialog" aria-modal="true" aria-labelledby="sat-modal-title">
+    <div class="modal-panel w-full max-w-xl bg-white border border-hairline rounded-2xl shadow-2xl overflow-hidden">
+      <div class="px-6 py-4 border-b border-hairline flex items-center justify-between bg-surface/60">
+        <div class="flex items-center gap-2.5">
+          <span class="w-2.5 h-2.5 rounded-full bg-cyanbrand"></span>
+          <h3 id="sat-modal-title" class="font-display font-bold text-base text-navy">Seguimiento SAT en tiempo real</h3>
+        </div>
+        <button type="button" onclick="closeModal('sat-modal')" aria-label="Cerrar" class="p-1.5 rounded-lg text-slatemuted hover:text-navy hover:bg-hairline/60">
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M18 6L6 18M6 6l12 12"/></svg>
+        </button>
+      </div>
+
+      <div class="p-6 space-y-5">
+        <!-- Buscador de código de orden -->
+        <div>
+          <label for="sat-code-input" class="block text-xs font-semibold uppercase tracking-wider text-slatemuted mb-2">Código de orden de reparación</label>
+          <div class="flex gap-2">
+            <input id="sat-code-input" type="text" value="TF-2026-042"
+                   class="flex-1 px-3.5 py-2.5 rounded-xl border border-[#CBD5E1] text-sm font-semibold text-navy uppercase focus:outline-none focus:ring-2 focus:ring-cyanbrand/40 focus:border-cyanbrand" />
+            <button type="button" onclick="lookupSatOrder()" class="btn-lift px-4 py-2.5 rounded-xl bg-navy text-white text-sm font-semibold">
+              Consultar
+            </button>
+          </div>
+          <!-- Botones rápidos de demostración -->
+          <div class="mt-2.5 flex flex-wrap items-center gap-2 text-xs">
+            <span class="text-slatemuted">Órdenes demo:</span>
+            <button type="button" onclick="selectDemoOrder('TF-2026-042')" class="px-2.5 py-1 rounded-lg bg-surface border border-hairline hover:border-cyanbrand text-navy font-medium transition-colors">
+              TF-2026-042 (Pendiente aprobación)
+            </button>
+            <button type="button" onclick="selectDemoOrder('TF-2026-108')" class="px-2.5 py-1 rounded-lg bg-surface border border-hairline hover:border-cyanbrand text-navy font-medium transition-colors">
+              TF-2026-108 (Control de calidad)
+            </button>
+          </div>
+        </div>
+
+        <!-- Resultado dinámico de la orden -->
+        <div id="sat-order-result" class="rounded-xl border border-hairline bg-surface/60 p-5">
+          <!-- Renderizado por JS -->
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 2. MODAL FORMULARIO EUROPEO DE REPARACIÓN (Directiva UE 2024/1799) -->
+  <div id="eu-form-modal" class="modal-backdrop fixed inset-0 z-50 flex items-center justify-center p-4 bg-navy/45 backdrop-blur-xs" role="dialog" aria-modal="true" aria-labelledby="eu-modal-title">
+    <div id="eu-form-printable" class="modal-panel w-full max-w-2xl bg-white border border-hairline rounded-2xl shadow-2xl overflow-hidden max-h-[90vh] flex flex-col">
+      <div class="px-6 py-4 border-b border-hairline flex items-center justify-between bg-navy text-white no-print">
+        <div>
+          <p class="text-[11px] uppercase tracking-widest text-[#7AD6FC] font-semibold">Directiva (UE) 2024/1799</p>
+          <h3 id="eu-modal-title" class="font-display font-bold text-base">Formulario Europeo de Información sobre la Reparación</h3>
+        </div>
+        <button type="button" onclick="closeModal('eu-form-modal')" aria-label="Cerrar" class="p-1.5 rounded-lg text-slate-300 hover:text-white hover:bg-white/10">
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M18 6L6 18M6 6l12 12"/></svg>
+        </button>
+      </div>
+
+      <div id="eu-form-body" class="p-6 overflow-y-auto space-y-4 text-sm">
+        <!-- Renderizado por JS -->
+      </div>
+
+      <div class="px-6 py-4 border-t border-hairline bg-surface flex flex-wrap items-center justify-between gap-3 no-print">
+        <span class="text-xs text-slatemuted">Condiciones vinculantes durante 30 días naturales sin coste de emisión.</span>
+        <div class="flex items-center gap-2.5">
+          <button type="button" onclick="closeModal('eu-form-modal')" class="px-4 py-2 rounded-xl border border-hairline bg-white text-navy text-xs font-semibold hover:bg-surface">
+            Cerrar
+          </button>
+          <button type="button" onclick="window.print()" class="btn-lift px-4 py-2 rounded-xl bg-navy text-white text-xs font-semibold">
+            Imprimir / Guardar PDF
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 3. MODAL RESERVA DE CITA PREVIA -->
+  <div id="booking-modal" class="modal-backdrop fixed inset-0 z-50 flex items-center justify-center p-4 bg-navy/45 backdrop-blur-xs" role="dialog" aria-modal="true" aria-labelledby="booking-modal-title">
+    <div class="modal-panel w-full max-w-md bg-white border border-hairline rounded-2xl shadow-2xl overflow-hidden">
+      <div class="px-6 py-4 border-b border-hairline flex items-center justify-between bg-surface/60">
+        <h3 id="booking-modal-title" class="font-display font-bold text-base text-navy">Reservar cita en Av. de Portugal</h3>
+        <button type="button" onclick="closeModal('booking-modal')" aria-label="Cerrar" class="p-1.5 rounded-lg text-slatemuted hover:text-navy hover:bg-hairline/60">
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M18 6L6 18M6 6l12 12"/></svg>
+        </button>
+      </div>
+
+      <form id="booking-form" onsubmit="submitBooking(event)" class="p-6 space-y-4">
+        <div class="flex items-center justify-between px-3.5 py-2 rounded-xl bg-cyanbrand-soft/60 border border-cyanbrand/25 text-xs">
+          <span class="text-slatebody font-medium">Perfil seleccionado:</span>
+          <span id="booking-profile-tag" class="font-bold text-navy">Particular</span>
+        </div>
+
+        <div>
+          <label for="booking-name" class="block text-xs font-semibold text-navy mb-1.5">Nombre y apellidos</label>
+          <input id="booking-name" type="text" required placeholder="Ej. Laura Martín"
+                 class="w-full px-3.5 py-2.5 rounded-xl border border-[#CBD5E1] text-sm text-navy focus:outline-none focus:ring-2 focus:ring-cyanbrand/40 focus:border-cyanbrand" />
+        </div>
+
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label for="booking-date" class="block text-xs font-semibold text-navy mb-1.5">Fecha preferente</label>
+            <input id="booking-date" type="date" required
+                   class="w-full px-3 py-2.5 rounded-xl border border-[#CBD5E1] text-sm text-navy focus:outline-none focus:ring-2 focus:ring-cyanbrand/40 focus:border-cyanbrand" />
+          </div>
+          <div>
+            <label for="booking-slot" class="block text-xs font-semibold text-navy mb-1.5">Franja horaria</label>
+            <select id="booking-slot" class="w-full px-3 py-2.5 rounded-xl border border-[#CBD5E1] text-sm text-navy bg-white focus:outline-none focus:ring-2 focus:ring-cyanbrand/40 focus:border-cyanbrand">
+              <option>10:00 – 11:30</option>
+              <option>11:30 – 13:30</option>
+              <option>16:30 – 18:00</option>
+              <option>18:00 – 19:30</option>
+            </select>
+          </div>
+        </div>
+
+        <div>
+          <label for="booking-notes" class="block text-xs font-semibold text-navy mb-1.5">Dispositivo / motivo</label>
+          <input id="booking-notes" type="text" required
+                 class="w-full px-3.5 py-2.5 rounded-xl border border-[#CBD5E1] text-sm text-navy focus:outline-none focus:ring-2 focus:ring-cyanbrand/40 focus:border-cyanbrand" />
+        </div>
+
+        <button type="submit" class="btn-lift w-full py-3 rounded-xl bg-navy hover:bg-navy-light text-white text-sm font-semibold shadow-cta">
+          Confirmar cita en Salamanca
+        </button>
+      </form>
+
+      <!-- Estado confirmación -->
+      <div id="booking-confirmation" class="hidden p-6 text-center space-y-4">
+        <div class="w-12 h-12 rounded-full bg-cyanbrand-soft text-cyanbrand flex items-center justify-center mx-auto">
+          <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M20 6L9 17l-5-5"/></svg>
+        </div>
+        <div>
+          <h4 class="font-display font-bold text-lg text-navy">Cita reservada correctamente</h4>
+          <p class="text-xs text-slatebody mt-1">Te esperamos en Av. de Portugal, Salamanca.</p>
+        </div>
+        <div class="inline-block px-4 py-2 rounded-xl bg-surface border border-hairline">
+          <p class="text-[11px] uppercase tracking-wider text-slatemuted">Código de reserva</p>
+          <p id="booking-code" class="font-display font-extrabold text-lg text-navy tabular-nums">CITA-SLM-4821</p>
+        </div>
+        <button type="button" onclick="closeModal('booking-modal')" class="w-full py-2.5 rounded-xl bg-navy text-white text-sm font-semibold">
+          Entendido
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 4. MODAL FICHA DE PRODUCTO REBU -->
+  <div id="product-modal" class="modal-backdrop fixed inset-0 z-50 flex items-center justify-center p-4 bg-navy/45 backdrop-blur-xs" role="dialog" aria-modal="true" aria-labelledby="product-modal-title">
+    <div class="modal-panel w-full max-w-lg bg-white border border-hairline rounded-2xl shadow-2xl overflow-hidden">
+      <div class="px-6 py-4 border-b border-hairline flex items-center justify-between bg-surface/60">
+        <h3 id="product-modal-title" class="font-display font-bold text-base text-navy">Ficha certificada REBU</h3>
+        <button type="button" onclick="closeModal('product-modal')" aria-label="Cerrar" class="p-1.5 rounded-lg text-slatemuted hover:text-navy hover:bg-hairline/60">
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M18 6L6 18M6 6l12 12"/></svg>
+        </button>
+      </div>
+      <div id="product-modal-body" class="p-6 space-y-4">
+        <!-- Renderizado por JS -->
+      </div>
+    </div>
+  </div>
+
+  <!-- 5. MODAL INFORMACIÓN LEGAL -->
+  <div id="legal-modal" class="modal-backdrop fixed inset-0 z-50 flex items-center justify-center p-4 bg-navy/45 backdrop-blur-xs" role="dialog" aria-modal="true" aria-labelledby="legal-modal-title">
+    <div class="modal-panel w-full max-w-lg bg-white border border-hairline rounded-2xl shadow-2xl overflow-hidden">
+      <div class="px-6 py-4 border-b border-hairline flex items-center justify-between bg-surface/60">
+        <h3 id="legal-modal-title" class="font-display font-bold text-base text-navy">Información legal</h3>
+        <button type="button" onclick="closeModal('legal-modal')" aria-label="Cerrar" class="p-1.5 rounded-lg text-slatemuted hover:text-navy hover:bg-hairline/60">
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M18 6L6 18M6 6l12 12"/></svg>
+        </button>
+      </div>
+      <div id="legal-modal-body" class="p-6 text-sm text-slatebody leading-relaxed space-y-3"></div>
+      <div class="px-6 py-3.5 border-t border-hairline bg-surface flex justify-end">
+        <button type="button" onclick="closeModal('legal-modal')" class="px-4 py-2 rounded-xl bg-navy text-white text-xs font-semibold">Cerrar</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Contenedor de notificaciones Toast -->
+  <div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2.5 max-w-sm pointer-events-none" aria-live="polite"></div>
+
+  <!-- ===================================================================== -->
+  <!-- LÓGICA INTERACTIVA (Microchip Canvas + Presupuestador + REBU + SAT)   -->
+  <!-- ===================================================================== -->
+  <script>
+    /* -----------------------------------------------------------------------
+     * 1. DATOS DEL PRESUPUESTADOR DUAL (Operaciones + Proveedores UE)
+     * --------------------------------------------------------------------- */
+    const QUOTE_CATALOG = {
+      Smartphone: {
+        label: 'Smartphone',
+        faults: [
+          { id: 'pantalla', name: 'Cambio de pantalla', orig: 129, comp: 89, time: '1–2 días laborables', origLabel: 'Pieza Original (Service Pack)', compLabel: 'Compatible Certificado', origExtra: 'Recambio oficial fabricante', compExtra: 'Calidad AAA verificada CE/RoHS' },
+          { id: 'bateria', name: 'Sustitución de batería', orig: 65, comp: 45, time: '1 día laborable', origLabel: 'Pieza Original (Service Pack)', compLabel: 'Compatible Certificado', origExtra: 'Celdas originales con garantía', compExtra: 'Alta densidad certificada CE/RoHS' },
+          { id: 'conector', name: 'Conector de carga', orig: 59, comp: 39, time: '1–2 días laborables', origLabel: 'Pieza Original (Service Pack)', compLabel: 'Compatible Certificado', origExtra: 'Módulo de carga oficial', compExtra: 'Módulo compatible verificado' },
+          { id: 'diagnostico', name: 'Diagnóstico y humedad', orig: 75, comp: 49, time: '1–3 días laborables', origLabel: 'Limpieza ultrasónica + piezas OEM', compLabel: 'Saneado técnico estándar', origExtra: 'Testeo completo de placa base', compExtra: 'Recuperación y verificación integral' }
+        ]
+      },
+      'Portátil': {
+        label: 'Portátil',
+        faults: [
+          { id: 'pantalla', name: 'Panel de pantalla', orig: 195, comp: 135, time: '2–3 días laborables', origLabel: 'Pieza Original (Service Pack)', compLabel: 'Compatible Certificado', origExtra: 'Panel OEM exacto de fábrica', compExtra: 'Panel IPS compatible certificado' },
+          { id: 'bateria', name: 'Batería interna', orig: 109, comp: 74, time: '1–2 días laborables', origLabel: 'Pieza Original (Service Pack)', compLabel: 'Compatible Certificado', origExtra: 'Batería oficial del fabricante', compExtra: 'Batería certificada CE/RoHS' },
+          { id: 'conector', name: 'Puerto USB-C / DC Jack', orig: 95, comp: 65, time: '2–3 días laborables', origLabel: 'Conector OEM + microsoldadura', compLabel: 'Compatible Certificado', origExtra: 'Sustitución a nivel de placa', compExtra: 'Recambio verificado con testeo' },
+          { id: 'mantenimiento', name: 'Mantenimiento térmico + SSD', orig: 115, comp: 85, time: '1 día laborable', origLabel: 'SSD NVMe marca original', compLabel: 'SSD compatible alto rendimiento', origExtra: 'Pasta térmica premium + limpieza', compExtra: 'Limpieza integral y clonado' }
+        ]
+      },
+      Tablet: {
+        label: 'Tablet',
+        faults: [
+          { id: 'pantalla', name: 'Cristal / pantalla táctil', orig: 149, comp: 99, time: '2–3 días laborables', origLabel: 'Pieza Original (Service Pack)', compLabel: 'Compatible Certificado', origExtra: 'Ensamblaje oficial sellado', compExtra: 'Digitalizador certificado CE/RoHS' },
+          { id: 'bateria', name: 'Cambio de batería', orig: 89, comp: 59, time: '1–2 días laborables', origLabel: 'Pieza Original (Service Pack)', compLabel: 'Compatible Certificado', origExtra: 'Batería oficial calibrada', compExtra: 'Celdas certificadas de larga vida' },
+          { id: 'conector', name: 'Puerto de carga', orig: 75, comp: 52, time: '1–2 días laborables', origLabel: 'Pieza Original (Service Pack)', compLabel: 'Compatible Certificado', origExtra: 'Módulo original sellado', compExtra: 'Módulo compatible verificado' }
+        ]
+      },
+      'Placa base': {
+        label: 'Placa base',
+        faults: [
+          { id: 'ic-carga', name: 'Microsoldadura IC de carga', orig: 119, comp: 89, time: '2–4 días laborables', origLabel: 'Componente SMD OEM (RS Iberia)', compLabel: 'Intervención estándar certificada', origExtra: 'Integrado industrial OEM original', compExtra: 'Microsoldadura bajo microscopio HD' },
+          { id: 'corto', name: 'Cortocircuito en placa base', orig: 145, comp: 105, time: '2–4 días laborables', origLabel: 'Repuesto SMD OEM + reballing', compLabel: 'Reconstrucción de línea estándar', origExtra: 'Componentes RS Iberia certificados', compExtra: 'Diagnóstico térmico y testeo integral' },
+          { id: 'datos', name: 'Recuperación de placa / datos', orig: 160, comp: 115, time: '3–4 días laborables', origLabel: 'Reparación completa + extracción', compLabel: 'Intervención enfocada a datos', origExtra: 'Prioridad máxima de integridad', compExtra: 'Diagnóstico avanzado de memoria' }
+        ]
+      }
+    };
+
+    const quoteState = {
+      device: 'Smartphone',
+      faultId: 'pantalla',
+      discount: false
+    };
+
+    function renderQuoteControls() {
+      const deviceContainer = document.getElementById('device-selector');
+      deviceContainer.innerHTML = Object.keys(QUOTE_CATALOG).map((devKey) => {
+        const active = quoteState.device === devKey;
+        return `
+          <button type="button"
+                  onclick="selectDevice('${devKey}')"
+                  aria-pressed="${active}"
+                  class="px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-semibold text-left border transition-all ${
+                    active
+                      ? 'bg-navy text-white border-navy shadow-sm'
+                      : 'bg-white text-navy border-hairline hover:border-navy/35'
+                  }">
+            ${QUOTE_CATALOG[devKey].label}
+          </button>
+        `;
+      }).join('');
+
+      const faults = QUOTE_CATALOG[quoteState.device].faults;
+      const faultContainer = document.getElementById('fault-selector');
+      faultContainer.innerHTML = faults.map((f) => {
+        const active = quoteState.faultId === f.id;
+        return `
+          <button type="button"
+                  onclick="selectFault('${f.id}')"
+                  aria-pressed="${active}"
+                  class="px-3.5 py-2.5 rounded-xl text-xs sm:text-[13px] font-medium text-left border transition-all ${
+                    active
+                      ? 'bg-cyanbrand-soft text-navy font-semibold border-cyanbrand'
+                      : 'bg-white text-slatebody border-hairline hover:border-navy/30 hover:text-navy'
+                  }">
+            ${f.name}
+          </button>
+        `;
+      }).join('');
+
+      updateQuoteOutput();
+    }
+
+    function selectDevice(deviceKey) {
+      quoteState.device = deviceKey;
+      quoteState.faultId = QUOTE_CATALOG[deviceKey].faults[0].id;
+      renderQuoteControls();
+    }
+
+    function selectFault(faultId) {
+      quoteState.faultId = faultId;
+      renderQuoteControls();
+    }
+
+    function toggleDiscount() {
+      quoteState.discount = !quoteState.discount;
+      const btn = document.getElementById('discount-toggle');
+      const knob = document.getElementById('discount-knob');
+      btn.setAttribute('aria-checked', String(quoteState.discount));
+      btn.classList.toggle('bg-cyanbrand', quoteState.discount);
+      btn.classList.toggle('bg-slate-300', !quoteState.discount);
+      knob.classList.toggle('translate-x-5', quoteState.discount);
+      knob.classList.toggle('translate-x-0', !quoteState.discount);
+      updateQuoteOutput();
+    }
+
+    function getCurrentFault() {
+      const list = QUOTE_CATALOG[quoteState.device].faults;
+      return list.find((f) => f.id === quoteState.faultId) || list[0];
+    }
+
+    function updateQuoteOutput() {
+      const f = getCurrentFault();
+      const factor = quoteState.discount ? 0.9 : 1;
+      const origPrice = Math.round(f.orig * factor);
+      const compPrice = Math.round(f.comp * factor);
+
+      document.getElementById('quote-summary-title').textContent = `${quoteState.device} · ${f.name}`;
+      document.getElementById('card-a-label').textContent = f.origLabel;
+      document.getElementById('card-b-label').textContent = f.compLabel;
+      document.getElementById('card-a-extra').textContent = f.origExtra;
+      document.getElementById('card-b-extra').textContent = f.compExtra;
+      document.getElementById('time-original').textContent = `Plazo: ${f.time}`;
+      document.getElementById('time-compatible').textContent = `Plazo: ${f.time}`;
+
+      document.getElementById('price-original').textContent = `${origPrice} €`;
+      document.getElementById('price-compatible').textContent = `${compPrice} €`;
+
+      const oldOrig = document.getElementById('price-original-old');
+      const oldComp = document.getElementById('price-compatible-old');
+      const pill = document.getElementById('quote-discount-pill');
+
+      if (quoteState.discount) {
+        oldOrig.textContent = `${f.orig} €`;
+        oldComp.textContent = `${f.comp} €`;
+        oldOrig.classList.remove('hidden');
+        oldComp.classList.remove('hidden');
+        pill.classList.remove('hidden');
+      } else {
+        oldOrig.classList.add('hidden');
+        oldComp.classList.add('hidden');
+        pill.classList.add('hidden');
+      }
+    }
+
+    /* -----------------------------------------------------------------------
+     * 2. CATÁLOGO TIENDA REBU (Ilustraciones SVG vectoriales limpias)
+     * --------------------------------------------------------------------- */
+    const REBU_PRODUCTS = [
+      {
+        id: 'iphone-14',
+        category: 'Smartphones',
+        name: 'iPhone 14 · 128 GB',
+        badge: 'REBU · -22% vs. nuevo',
+        grade: 'Grado A+ · Revisado',
+        specs: 'Batería ≥92 % · Libre · Azul Medianoche',
+        price: 499,
+        retail: 639,
+        svgType: 'phone',
+        checks: ['25 puntos de control técnico superados', 'Factura acogida a Régimen Especial REBU', 'Salud de batería certificada ≥92 %', 'Garantía directa TeknoFix de 12 meses']
+      },
+      {
+        id: 'macbook-m2',
+        category: 'Portátiles',
+        name: 'MacBook Air M2 · 256 GB',
+        badge: 'REBU · -20% vs. nuevo',
+        grade: 'Grado A+ · Revisado',
+        specs: '8 GB RAM · 13,6" Liquid Retina · Teclado ES',
+        price: 829,
+        retail: 1039,
+        svgType: 'laptop',
+        checks: ['Limpieza térmica y diagnóstico de placa base', 'Ahorro fiscal REBU repercutido en precio final', 'Ciclos de batería verificados (<90 ciclos)', 'Garantía directa TeknoFix de 12 meses']
+      },
+      {
+        id: 'galaxy-s23',
+        category: 'Smartphones',
+        name: 'Samsung Galaxy S23 · 128 GB',
+        badge: 'REBU · -19% vs. nuevo',
+        grade: 'Grado A+ · Revisado',
+        specs: 'AMOLED 120 Hz · 5G · Batería verificada',
+        price: 419,
+        retail: 519,
+        svgType: 'phone-alt',
+        checks: ['Pantalla original verificada sin marcas', 'Certificación CE / RoHS y sellado comprobado', 'Cargador compatible certificado incluido', 'Garantía directa TeknoFix de 12 meses']
+      },
+      {
+        id: 'ipad-air-m1',
+        category: 'Tablets',
+        name: 'iPad Air M1 · 64 GB Wi-Fi',
+        badge: 'REBU · -18% vs. nuevo',
+        grade: 'Grado A+ · Revisado',
+        specs: '10,9" · Ideal universidad · Gris Espacial',
+        price: 439,
+        retail: 535,
+        svgType: 'tablet',
+        checks: ['Calibración táctil y testeo de puertos USB-C', 'Compatible con descuento adicional TeknoPuntos', 'Estado estético impecable (Grado A+)', 'Garantía directa TeknoFix de 12 meses']
+      }
+    ];
+
+    function getDeviceSvg(type) {
+      if (type === 'laptop') {
+        return `
+          <svg class="w-36 h-24 mx-auto" viewBox="0 0 180 112" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <rect x="26" y="10" width="128" height="80" rx="8" fill="#10203E" />
+            <rect x="32" y="16" width="116" height="68" rx="4" fill="#F8FAFC" />
+            <rect x="42" y="28" width="44" height="6" rx="3" fill="#29A5DB" opacity="0.85" />
+            <rect x="42" y="40" width="92" height="5" rx="2.5" fill="#CBD5E1" />
+            <rect x="42" y="50" width="74" height="5" rx="2.5" fill="#E2E8F0" />
+            <rect x="42" y="64" width="32" height="10" rx="4" fill="#10203E" opacity="0.12" />
+            <circle cx="90" cy="13" r="1.5" fill="#64748B" />
+            <path d="M12 92 H168 C168 97 163 100 156 100 H24 C17 100 12 97 12 92 Z" fill="#CBD5E1" />
+            <rect x="74" y="92" width="32" height="3" rx="1.5" fill="#94A3B8" />
+          </svg>
+        `;
+      }
+      if (type === 'tablet') {
+        return `
+          <svg class="w-28 h-24 mx-auto" viewBox="0 0 130 112" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <rect x="25" y="8" width="80" height="96" rx="10" fill="#10203E" />
+            <rect x="31" y="14" width="68" height="84" rx="5" fill="#F8FAFC" />
+            <rect x="40" y="26" width="32" height="24" rx="4" fill="#EBF7FD" stroke="#29A5DB" stroke-width="1.2" />
+            <rect x="76" y="26" width="14" height="24" rx="4" fill="#E2E8F0" />
+            <rect x="40" y="58" width="50" height="5" rx="2.5" fill="#CBD5E1" />
+            <rect x="40" y="68" width="36" height="5" rx="2.5" fill="#E2E8F0" />
+            <circle cx="65" cy="11" r="1.4" fill="#64748B" />
+          </svg>
+        `;
+      }
+      const accent = type === 'phone-alt' ? '#10203E' : '#29A5DB';
+      return `
+        <svg class="w-24 h-24 mx-auto" viewBox="0 0 100 112" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <rect x="24" y="6" width="52" height="100" rx="11" fill="#10203E" />
+          <rect x="28.5" y="10.5" width="43" height="91" rx="7.5" fill="#FFFFFF" />
+          <rect x="42" y="14" width="16" height="3.5" rx="1.8" fill="#10203E" />
+          <circle cx="50" cy="44" r="11" fill="#EBF7FD" />
+          <path d="M45 44 L48.5 47.5 L55.5 40.5" stroke="${accent}" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
+          <rect x="36" y="64" width="28" height="4.5" rx="2.2" fill="#CBD5E1" />
+          <rect x="40" y="73" width="20" height="4" rx="2" fill="#E2E8F0" />
+          <rect x="41" y="94" width="18" height="2.5" rx="1.25" fill="#CBD5E1" />
+        </svg>
+      `;
+    }
+
+    function renderRebuProducts(category = 'Todos') {
+      const grid = document.getElementById('rebu-grid');
+      const items = category === 'Todos'
+        ? REBU_PRODUCTS
+        : REBU_PRODUCTS.filter((p) => p.category === category);
+
+      grid.innerHTML = items.map((p) => `
+        <article class="card-lift bg-white border border-hairline rounded-2xl overflow-hidden flex flex-col justify-between shadow-card">
+          <div>
+            <div class="relative bg-surface px-5 pt-9 pb-6 border-b border-hairline">
+              <span class="absolute top-3 left-3 px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-white text-navy border border-hairline shadow-xs">
+                ${p.badge}
+              </span>
+              ${getDeviceSvg(p.svgType)}
+            </div>
+
+            <div class="p-5">
+              <p class="text-[11px] font-semibold uppercase tracking-wider text-cyanbrand">${p.grade}</p>
+              <h3 class="mt-1 font-display font-bold text-base text-navy">${p.name}</h3>
+              <p class="mt-1 text-xs text-slatemuted">${p.specs}</p>
+
+              <div class="mt-4 flex items-baseline gap-2">
+                <span class="font-display font-extrabold text-2xl text-navy tabular-nums">${p.price} €</span>
+                <span class="text-xs text-slatemuted line-through tabular-nums">${p.retail} €</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="px-5 py-3.5 border-t border-hairline bg-surface/50 flex items-center justify-between gap-2">
+            <span class="text-xs font-medium text-slatebody inline-flex items-center gap-1.5">
+              <svg class="w-3.5 h-3.5 text-cyanbrand" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+              Garantía 1 año
+            </span>
+            <button type="button"
+                    onclick="openProductModal('${p.id}')"
+                    class="btn-lift px-3.5 py-1.5 rounded-lg border border-navy/20 bg-white hover:bg-navy hover:text-white text-navy text-xs font-semibold transition-colors">
+              Ver ficha
+            </button>
+          </div>
+        </article>
+      `).join('');
+    }
+
+    function filterProducts(category) {
+      document.querySelectorAll('.rebu-filter-btn').forEach((btn) => {
+        const active = btn.dataset.cat === category;
+        btn.className = `rebu-filter-btn px-4 py-2 rounded-xl text-sm font-semibold transition-colors ${
+          active
+            ? 'bg-navy text-white'
+            : 'bg-white text-slatebody border border-hairline hover:border-navy/30'
+        }`;
+      });
+      renderRebuProducts(category);
+    }
+
+    function openProductModal(productId) {
+      const p = REBU_PRODUCTS.find((item) => item.id === productId);
+      if (!p) return;
+      document.getElementById('product-modal-title').textContent = p.name;
+      document.getElementById('product-modal-body').innerHTML = `
+        <div class="flex flex-col sm:flex-row items-center gap-5 bg-surface border border-hairline rounded-xl p-4">
+          <div class="shrink-0">${getDeviceSvg(p.svgType)}</div>
+          <div class="text-center sm:text-left">
+            <span class="inline-block px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-cyanbrand-soft text-cyanbrand mb-1.5">${p.badge}</span>
+            <p class="text-xs font-semibold text-navy">${p.grade}</p>
+            <p class="text-xs text-slatebody mt-0.5">${p.specs}</p>
+            <div class="mt-2.5 flex items-baseline justify-center sm:justify-start gap-2">
+              <span class="font-display font-extrabold text-2xl text-navy tabular-nums">${p.price} €</span>
+              <span class="text-xs text-slatemuted line-through tabular-nums">${p.retail} €</span>
+            </div>
+          </div>
+        </div>
+
+        <div>
+          <p class="text-xs font-semibold uppercase tracking-wider text-slatemuted mb-2.5">Verificación técnica TeknoFix</p>
+          <ul class="space-y-2 text-xs text-slatebody">
+            ${p.checks.map((c) => `
+              <li class="flex items-center gap-2">
+                <svg class="w-4 h-4 text-cyanbrand shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M20 6L9 17l-5-5"/></svg>
+                <span>${c}</span>
+              </li>
+            `).join('')}
+          </ul>
+        </div>
+
+        <div class="pt-3 border-t border-hairline flex flex-wrap justify-end gap-2.5">
+          <button type="button" onclick="closeModal('product-modal')" class="px-4 py-2.5 rounded-xl border border-hairline text-navy text-xs font-semibold hover:bg-surface">
+            Seguir viendo
+          </button>
+          <button type="button" onclick="reserveProduct('${p.name}')" class="btn-lift px-5 py-2.5 rounded-xl bg-navy hover:bg-navy-light text-white text-xs font-semibold shadow-sm">
+            Reservar en tienda
+          </button>
+        </div>
+      `;
+      openModal('product-modal');
+    }
+
+    function reserveProduct(name) {
+      closeModal('product-modal');
+      showToast(`Reserva solicitada para ${name}. Disponible 48 h en Av. de Portugal, Salamanca.`);
+    }
+
+    /* -----------------------------------------------------------------------
+     * 3. CALCULADORA CIRCULAR RAEE Y TEKNOPUNTOS
+     * --------------------------------------------------------------------- */
+    const RAEE_ITEMS = [
+      { id: 'smartphones', label: 'Smartphones', kg: 0.18, co2: 55, pts: 150, count: 1 },
+      { id: 'portatiles', label: 'Portátiles', kg: 1.65, co2: 210, pts: 350, count: 0 },
+      { id: 'tablets', label: 'Tablets', kg: 0.48, co2: 95, pts: 200, count: 0 },
+      { id: 'componentes', label: 'Pequeños componentes', kg: 0.25, co2: 18, pts: 50, count: 0 }
+    ];
+
+    function renderRaeeCalculator() {
+      const container = document.getElementById('raee-steppers');
+      container.innerHTML = RAEE_ITEMS.map((item) => `
+        <div class="flex items-center justify-between gap-2 px-3.5 py-3 rounded-xl bg-white border border-hairline">
+          <div>
+            <p class="text-xs sm:text-sm font-semibold text-navy">${item.label}</p>
+            <p class="text-[11px] text-slatemuted tabular-nums">+${item.pts} pts / ud.</p>
+          </div>
+          <div class="inline-flex items-center gap-2">
+            <button type="button"
+                    onclick="adjustRaee('${item.id}', -1)"
+                    aria-label="Restar ${item.label}"
+                    class="w-7 h-7 rounded-lg border border-hairline bg-surface hover:bg-hairline/70 text-navy font-bold flex items-center justify-center transition-colors">−</button>
+            <span class="w-5 text-center text-sm font-bold text-navy tabular-nums">${item.count}</span>
+            <button type="button"
+                    onclick="adjustRaee('${item.id}', 1)"
+                    aria-label="Sumar ${item.label}"
+                    class="w-7 h-7 rounded-lg bg-navy hover:bg-navy-light text-white font-bold flex items-center justify-center transition-colors">+</button>
+          </div>
+        </div>
+      `).join('');
+
+      let totalKg = 0;
+      let totalCo2 = 0;
+      let totalPts = 0;
+      RAEE_ITEMS.forEach((i) => {
+        totalKg += i.kg * i.count;
+        totalCo2 += i.co2 * i.count;
+        totalPts += i.pts * i.count;
+      });
+      const euroValue = (totalPts / 10).toFixed(0);
+
+      document.getElementById('kpi-ewaste').textContent = `${totalKg.toFixed(2).replace('.', ',')} kg`;
+      document.getElementById('kpi-co2').textContent = `${Math.round(totalCo2)} kg`;
+      document.getElementById('kpi-points').textContent = `${totalPts} pts`;
+      document.getElementById('kpi-euro').textContent = `= ${euroValue} € en descuento`;
+    }
+
+    function adjustRaee(id, delta) {
+      const item = RAEE_ITEMS.find((i) => i.id === id);
+      if (!item) return;
+      item.count = Math.max(0, Math.min(20, item.count + delta));
+      renderRaeeCalculator();
+    }
+
+    /* -----------------------------------------------------------------------
+     * 4. SEGUIMIENTO SAT INTERACTIVO (Solución al cuello de botella)
+     * --------------------------------------------------------------------- */
+    const SAT_ORDERS = {
+      'TF-2026-042': {
+        code: 'TF-2026-042',
+        device: 'iPhone 13 Pro · Cambio de pantalla y testeo placa',
+        client: 'Cliente particular · Salamanca',
+        step: 2, // 1: Recepción, 2: Diagnóstico (esperando aprobación), 3: Reparación, 4: Control de calidad
+        statusLabel: 'Pendiente de aprobación de presupuesto',
+        needsApproval: true,
+        quoteSummary: 'Compatible Certificado: 89 € · Pieza Original: 129 € (plazo 1–2 días)',
+        eta: 'Listo en 24–48 h tras aprobación'
+      },
+      'TF-2026-108': {
+        code: 'TF-2026-108',
+        device: 'Lenovo ThinkPad X1 · Microsoldadura puerto USB-C',
+        client: 'PYME Salamanca · Prioritario',
+        step: 4,
+        statusLabel: 'En control de calidad final',
+        needsApproval: false,
+        quoteSummary: 'Componente OEM (RS Iberia): 95 € · Aprobado',
+        eta: 'Disponible para recogida hoy a partir de las 18:00'
+      }
+    };
+
+    function openSatModal() {
+      openModal('sat-modal');
+      lookupSatOrder();
+    }
+
+    function selectDemoOrder(code) {
+      document.getElementById('sat-code-input').value = code;
+      lookupSatOrder();
+    }
+
+    function lookupSatOrder() {
+      const raw = document.getElementById('sat-code-input').value.trim().toUpperCase();
+      const order = SAT_ORDERS[raw];
+      const container = document.getElementById('sat-order-result');
+
+      if (!order) {
+        container.innerHTML = `
+          <div class="text-center py-4">
+            <p class="text-sm font-semibold text-navy">No encontramos la orden «${raw || 'vacía'}»</p>
+            <p class="text-xs text-slatemuted mt-1">Prueba con los códigos de demostración <strong>TF-2026-042</strong> o <strong>TF-2026-108</strong>.</p>
+          </div>
+        `;
+        return;
+      }
+
+      const steps = ['Recepción', 'Diagnóstico', 'Reparación', 'Control de calidad'];
+      const stepsHtml = steps.map((label, idx) => {
+        const num = idx + 1;
+        const done = num < order.step || (num === order.step && !order.needsApproval);
+        const current = num === order.step;
+        return `
+          <div class="flex flex-col items-center text-center flex-1">
+            <div class="w-7 h-7 rounded-full flex items-center justify-center text-xs font-bold border-2 transition-all ${
+              done
+                ? 'bg-cyanbrand border-cyanbrand text-white'
+                : current
+                  ? 'bg-white border-cyanbrand text-cyanbrand'
+                  : 'bg-white border-hairline text-slatemuted'
+            }">
+              ${done ? '✓' : num}
+            </div>
+            <span class="mt-1.5 text-[11px] font-medium ${current || done ? 'text-navy' : 'text-slatemuted'}">${label}</span>
+          </div>
+        `;
+      }).join('');
+
+      container.innerHTML = `
+        <div class="flex flex-wrap items-start justify-between gap-2 pb-4 border-b border-hairline">
+          <div>
+            <p class="text-xs font-bold text-cyanbrand tabular-nums">${order.code}</p>
+            <h4 class="font-display font-bold text-sm sm:text-base text-navy mt-0.5">${order.device}</h4>
+            <p class="text-xs text-slatemuted mt-0.5">${order.client}</p>
+          </div>
+          <span class="px-2.5 py-1 rounded-full text-[11px] font-bold ${
+            order.needsApproval
+              ? 'bg-amber-50 text-amber-700 border border-amber-200'
+              : 'bg-cyanbrand-soft text-cyanbrand border border-cyanbrand/30'
+          }">
+            ${order.statusLabel}
+          </span>
+        </div>
+
+        <!-- Barra de progreso de 4 fases -->
+        <div class="py-5 flex items-start justify-between gap-2">
+          ${stepsHtml}
+        </div>
+
+        <div class="rounded-xl bg-white border border-hairline p-3.5 text-xs space-y-1">
+          <p class="text-navy font-semibold">${order.quoteSummary}</p>
+          <p class="text-slatemuted">${order.eta}</p>
+        </div>
+
+        ${order.needsApproval ? `
+          <div class="mt-4 pt-4 border-t border-hairline flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <p class="text-xs text-slatebody">Aprobar ahora desbloquea la intervención inmediata en taller.</p>
+            <button type="button"
+                    onclick="approveSatOrder('${order.code}')"
+                    class="btn-lift shrink-0 px-4 py-2.5 rounded-xl bg-navy hover:bg-navy-light text-white text-xs font-semibold shadow-sm">
+              Aprobar presupuesto en 1 clic
+            </button>
+          </div>
+        ` : ''}
+      `;
+    }
+
+    function approveSatOrder(code) {
+      const order = SAT_ORDERS[code];
+      if (!order) return;
+      order.needsApproval = false;
+      order.step = 3;
+      order.statusLabel = 'En reparación';
+      order.quoteSummary = 'Compatible Certificado: 89 € · Presupuesto aprobado online';
+      order.eta = 'Técnico asignado en taller · Entrega estimada en 24–48 h';
+      lookupSatOrder();
+      showToast(`Presupuesto ${code} aprobado. Orden pasada a «En reparación» en el sistema SAT.`);
+    }
+
+    /* -----------------------------------------------------------------------
+     * 5. MODAL FORMULARIO EUROPEO DE REPARACIÓN
+     * --------------------------------------------------------------------- */
+    function openEuFormModal() {
+      const f = getCurrentFault();
+      const factor = quoteState.discount ? 0.9 : 1;
+      const origPrice = Math.round(f.orig * factor);
+      const compPrice = Math.round(f.comp * factor);
+
+      const today = new Date();
+      const validUntil = new Date(today.getTime() + 30 * 24 * 60 * 60 * 1000);
+      const fmt = (d) => d.toLocaleDateString('es-ES', { day: '2-digit', month: '2-digit', year: 'numeric' });
+      const refNum = `FE-SLM-${today.getFullYear()}-${String(Math.floor(100 + Math.random() * 899))}`;
+
+      document.getElementById('eu-form-body').innerHTML = `
+        <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-hairline">
+          <div>
+            <p class="font-display font-bold text-navy text-base">TeknoFix S.L.</p>
+            <p class="text-xs text-slatemuted">Av. de Portugal, 37005 Salamanca · CIF B-37000000 · hola@teknofix.es</p>
+          </div>
+          <div class="text-right text-xs">
+            <p class="font-bold text-navy tabular-nums">Ref: ${refNum}</p>
+            <p class="text-slatemuted tabular-nums">Emisión: ${fmt(today)}</p>
+          </div>
+        </div>
+
+        <table class="w-full text-xs border-collapse border border-hairline rounded-lg overflow-hidden">
+          <tbody>
+            <tr class="border-b border-hairline">
+              <th class="text-left p-3 bg-surface text-navy font-semibold w-2/5">Bien a reparar y avería</th>
+              <td class="p-3 text-slatebody">${quoteState.device} — ${f.name}${quoteState.discount ? ' (incluye -10 % TeknoPuntos/Universitario)' : ''}</td>
+            </tr>
+            <tr class="border-b border-hairline">
+              <th class="text-left p-3 bg-surface text-navy font-semibold">Opción A · ${f.origLabel}</th>
+              <td class="p-3 font-bold text-navy tabular-nums">${origPrice} € (IVA incluido · Certificación CE / RoHS)</td>
+            </tr>
+            <tr class="border-b border-hairline">
+              <th class="text-left p-3 bg-surface text-navy font-semibold">Opción B · ${f.compLabel}</th>
+              <td class="p-3 font-bold text-cyanbrand tabular-nums">${compPrice} € (IVA incluido · Certificación CE / RoHS)</td>
+            </tr>
+            <tr class="border-b border-hairline">
+              <th class="text-left p-3 bg-surface text-navy font-semibold">Plazo estimado de reparación</th>
+              <td class="p-3 text-slatebody">${f.time} (tras confirmación de stock y aceptación)</td>
+            </tr>
+            <tr class="border-b border-hairline">
+              <th class="text-left p-3 bg-surface text-navy font-semibold">Garantía de la reparación</th>
+              <td class="p-3 text-slatebody">1 año de garantía comercial TeknoFix (superior al mínimo legal vigente) + extensión legal UE</td>
+            </tr>
+            <tr>
+              <th class="text-left p-3 bg-surface text-navy font-semibold">Validez vinculante de condiciones</th>
+              <td class="p-3 font-semibold text-navy tabular-nums">30 días naturales (hasta el ${fmt(validUntil)}) · Emisión gratuita</td>
+            </tr>
+          </tbody>
+        </table>
+      `;
+
+      openModal('eu-form-modal');
+    }
+
+    /* -----------------------------------------------------------------------
+     * 6. MODAL CITA PREVIA Y MODAL LEGAL
+     * --------------------------------------------------------------------- */
+    function openBookingModal(profileTag = 'Particular') {
+      document.getElementById('booking-form').classList.remove('hidden');
+      document.getElementById('booking-confirmation').classList.add('hidden');
+      document.getElementById('booking-profile-tag').textContent = profileTag;
+
+      const f = getCurrentFault();
+      const notesInput = document.getElementById('booking-notes');
+      if (profileTag === 'Entrega RAEE') {
+        notesInput.value = 'Entrega de dispositivos en punto RAEE para canje de TeknoPuntos';
+      } else if (profileTag.includes('PYME')) {
+        notesInput.value = 'Mantenimiento técnico prioritario / presupuesto dual PYME';
+      } else {
+        notesInput.value = `${quoteState.device} · ${f.name}`;
+      }
+
+      // Fecha mínima: mañana
+      const tomorrow = new Date(Date.now() + 86400000).toISOString().split('T')[0];
+      const dateInput = document.getElementById('booking-date');
+      dateInput.min = tomorrow;
+      if (!dateInput.value) dateInput.value = tomorrow;
+
+      openModal('booking-modal');
+    }
+
+    function submitBooking(e) {
+      e.preventDefault();
+      const code = `CITA-SLM-${Math.floor(1000 + Math.random() * 8999)}`;
+      document.getElementById('booking-code').textContent = code;
+      document.getElementById('booking-form').classList.add('hidden');
+      document.getElementById('booking-confirmation').classList.remove('hidden');
+      showToast(`Cita confirmada (${code}) en Av. de Portugal, Salamanca.`);
+    }
+
+    const LEGAL_TEXTS = {
+      aviso: {
+        title: 'Aviso Legal',
+        body: '<p><strong>Titular:</strong> TeknoFix S.L., centro técnico especializado en reparación electrónica, compraventa de equipos reacondicionados y gestión de residuos RAEE.</p><p><strong>Domicilio comercial:</strong> Avenida de Portugal, 37005 Salamanca, España. Contacto: hola@teknofix.es.</p><p>Toda intervención se rige por la normativa europea de Derecho a Reparar (Directiva UE 2024/1799) y requisitos de seguridad CE y RoHS.</p>'
+      },
+      rgpd: {
+        title: 'Política de Privacidad (RGPD)',
+        body: '<p>De conformidad con el Reglamento (UE) 2016/679 (RGPD) y la LOPDGDD, los datos facilitados para solicitudes de presupuesto, citas previas y seguimiento SAT se tratan exclusivamente para gestionar la prestación del servicio técnico y las garantías asociadas.</p><p>El usuario puede ejercer sus derechos de acceso, rectificación y supresión escribiendo a hola@teknofix.es.</p>'
+      },
+      garantia: {
+        title: 'Condiciones de Garantía y Régimen REBU',
+        body: '<p><strong>Reparaciones:</strong> Todas las reparaciones ejecutadas por TeknoFix cuentan con 1 año de garantía directa sobre las piezas sustituidas y mano de obra, con condiciones presupuestarias fijas durante 30 días mediante el Formulario Europeo.</p><p><strong>Tienda Reacondicionados (REBU):</strong> Los equipos adquiridos a particulares se comercializan bajo el Régimen Especial de Bienes Usados (Ley 37/1992 del IVA), repercutiendo el ahorro fiscal en el precio final y manteniendo 1 año de garantía integral.</p>'
+      }
+    };
+
+    function openLegalModal(key) {
+      const data = LEGAL_TEXTS[key];
+      if (!data) return;
+      document.getElementById('legal-modal-title').textContent = data.title;
+      document.getElementById('legal-modal-body').innerHTML = data.body;
+      openModal('legal-modal');
+    }
+
+    /* -----------------------------------------------------------------------
+     * 7. UTILIDADES DE INTERFAZ (Modales, Toast, Menú Móvil, Top Bar)
+     * --------------------------------------------------------------------- */
+    function openModal(id) {
+      const el = document.getElementById(id);
+      if (!el) return;
+      el.classList.add('open');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeModal(id) {
+      const el = document.getElementById(id);
+      if (!el) return;
+      el.classList.remove('open');
+      if (!document.querySelector('.modal-backdrop.open')) {
+        document.body.style.overflow = '';
+      }
+    }
+
+    // Cerrar modales al hacer clic fuera o pulsar Escape
+    document.querySelectorAll('.modal-backdrop').forEach((backdrop) => {
+      backdrop.addEventListener('click', (e) => {
+        if (e.target === backdrop) closeModal(backdrop.id);
+      });
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        document.querySelectorAll('.modal-backdrop.open').forEach((m) => closeModal(m.id));
+      }
+    });
+
+    function showToast(message) {
+      const container = document.getElementById('toast-container');
+      const toast = document.createElement('div');
+      toast.className = 'toast-item pointer-events-auto flex items-center gap-3 px-4 py-3 rounded-xl bg-navy text-white text-xs sm:text-sm font-medium shadow-xl border border-white/10';
+      toast.innerHTML = `
+        <span class="w-2 h-2 rounded-full bg-cyanbrand shrink-0"></span>
+        <span>${message}</span>
+      `;
+      container.appendChild(toast);
+      setTimeout(() => {
+        toast.style.opacity = '0';
+        toast.style.transform = 'translateY(8px)';
+        toast.style.transition = 'all 0.25s ease';
+        setTimeout(() => toast.remove(), 260);
+      }, 3800);
+    }
+
+    function dismissTopBar() {
+      const bar = document.getElementById('top-announcement-bar');
+      if (bar) {
+        bar.style.display = 'none';
+        document.documentElement.style.setProperty('--top-bar-height', '0px');
+      }
+    }
+
+    function highlightOffersSection(e) {
+      e.preventDefault();
+      const target = document.getElementById('ofertas-pymes');
+      const cardsWrap = document.getElementById('offers-cards-wrap');
+      if (target) {
+        target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        if (cardsWrap) {
+          cardsWrap.classList.remove('section-pulse');
+          void cardsWrap.offsetWidth;
+          cardsWrap.classList.add('section-pulse');
+        }
+      }
+    }
+
+    function toggleMobileMenu() {
+      const menu = document.getElementById('mobile-menu');
+      const btn = document.getElementById('mobile-menu-btn');
+      const openIcon = document.getElementById('menu-icon-open');
+      const closeIcon = document.getElementById('menu-icon-close');
+      const isHidden = menu.classList.toggle('hidden');
+      btn.setAttribute('aria-expanded', String(!isHidden));
+      openIcon.classList.toggle('hidden', !isHidden);
+      closeIcon.classList.toggle('hidden', isHidden);
+    }
+
+    function closeMobileMenu() {
+      const menu = document.getElementById('mobile-menu');
+      if (!menu.classList.contains('hidden')) toggleMobileMenu();
+    }
+
+    window.addEventListener('scroll', () => {
+      const nav = document.getElementById('main-navbar');
+      nav.classList.toggle('scrolled', window.scrollY > 12);
+    }, { passive: true });
+
+    /* -----------------------------------------------------------------------
+     * 8. FONDO ANIMADO DE CIRCUITO MICROCHIP / PCB (Canvas HTML5 Responsivo)
+     * --------------------------------------------------------------------- */
+    function initMicrochipCanvas() {
+      const canvas = document.getElementById('circuit-canvas');
+      if (!canvas) return;
+      const ctx = canvas.getContext('2d');
+      if (!ctx) return;
+
+      let width = 0;
+      let height = 0;
+      let traces = [];
+      let chips = [];
+      let pulses = [];
+      let rafId = null;
+
+      function buildCircuitNetwork() {
+        traces = [];
+        chips = [];
+        pulses = [];
+
+        const grid = width < 640 ? 44 : 52;
+        const cols = Math.ceil(width / grid) + 1;
+        const rows = Math.ceil(height / grid) + 1;
+
+        // Microchips (paquetes IC distribuidos en los márgenes para enmarcar el texto central)
+        const chipPositions = [
+          { cx: Math.floor(cols * 0.14), cy: Math.floor(rows * 0.25), w: 2, h: 2 },
+          { cx: Math.floor(cols * 0.84), cy: Math.floor(rows * 0.24), w: 2, h: 2 },
+          { cx: Math.floor(cols * 0.16), cy: Math.floor(rows * 0.76), w: 2, h: 2 },
+          { cx: Math.floor(cols * 0.83), cy: Math.floor(rows * 0.74), w: 2, h: 2 }
+        ];
+
+        chipPositions.forEach((p) => {
+          chips.push({
+            x: p.cx * grid - grid * 0.5,
+            y: p.cy * grid - grid * 0.5,
+            w: p.w * grid,
+            h: p.h * grid
+          });
+        });
+
+        // Generación procedural de pistas ortogonales y a 45 grados
+        const traceCount = width < 640 ? 22 : 38;
+        const dirs = [
+          [1, 0], [-1, 0], [0, 1], [0, -1],
+          [1, 1], [-1, 1], [1, -1], [-1, -1]
+        ];
+
+        for (let i = 0; i < traceCount; i++) {
+          let gx = Math.floor(Math.random() * cols);
+          let gy = Math.floor(Math.random() * rows);
+          const pts = [{ x: gx * grid, y: gy * grid }];
+          const segments = 3 + Math.floor(Math.random() * 4);
+          let lastDir = Math.floor(Math.random() * 4);
+
+          for (let s = 0; s < segments; s++) {
+            // Alterna entre trazos ortogonales y chaflanes de 45° propios de PCB
+            const useDiag = s % 2 === 1 && Math.random() > 0.35;
+            const dirIdx = useDiag ? 4 + Math.floor(Math.random() * 4) : Math.floor(Math.random() * 4);
+            const [dx, dy] = dirs[dirIdx];
+            const len = useDiag ? 1 : 1 + Math.floor(Math.random() * 3);
+            gx = Math.max(0, Math.min(cols, gx + dx * len));
+            gy = Math.max(0, Math.min(rows, gy + dy * len));
+            const nextPt = { x: gx * grid, y: gy * grid };
+            const prevPt = pts[pts.length - 1];
+            if (nextPt.x !== prevPt.x || nextPt.y !== prevPt.y) {
+              pts.push(nextPt);
+            }
+            lastDir = dirIdx;
+          }
+
+          if (pts.length >= 2) {
+            // Precalcular longitudes acumuladas para animar pulsos con velocidad constante
+            let totalLen = 0;
+            const segLens = [];
+            for (let k = 0; k < pts.length - 1; k++) {
+              const l = Math.hypot(pts[k + 1].x - pts[k].x, pts[k + 1].y - pts[k].y);
+              segLens.push(l);
+              totalLen += l;
+            }
+            const isCyan = i % 3 !== 0;
+            traces.push({ pts, segLens, totalLen, isCyan });
+
+            // Crear pulso luminoso asociado a la mayoría de pistas
+            if (Math.random() > 0.25) {
+              pulses.push({
+                traceIdx: traces.length - 1,
+                progress: Math.random(),
+                speed: (0.08 + Math.random() * 0.11) / Math.max(totalLen / 300, 0.7),
+                isCyan
+              });
+            }
+          }
+        }
+      }
+
+      function pointAlongTrace(trace, t) {
+        const targetDist = t * trace.totalLen;
+        let acc = 0;
+        for (let i = 0; i < trace.segLens.length; i++) {
+          const segL = trace.segLens[i];
+          if (acc + segL >= targetDist || i === trace.segLens.length - 1) {
+            const localT = segL > 0 ? (targetDist - acc) / segL : 0;
+            const p0 = trace.pts[i];
+            const p1 = trace.pts[i + 1];
+            return {
+              x: p0.x + (p1.x - p0.x) * localT,
+              y: p0.y + (p1.y - p0.y) * localT
+            };
+          }
+          acc += segL;
+        }
+        return trace.pts[0];
+      }
+
+      function resize() {
+        const parent = canvas.parentElement;
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        width = parent.clientWidth;
+        height = parent.clientHeight;
+        canvas.width = width * dpr;
+        canvas.height = height * dpr;
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        buildCircuitNetwork();
+      }
+
+      let lastTime = 0;
+      function draw(timestamp) {
+        const dt = Math.min((timestamp - lastTime) / 1000, 0.05) || 0.016;
+        lastTime = timestamp;
+
+        ctx.clearRect(0, 0, width, height);
+
+        // 1. Paquetes de microchips y pines laterales
+        chips.forEach((chip) => {
+          ctx.strokeStyle = 'rgba(16, 32, 62, 0.12)';
+          ctx.fillStyle = 'rgba(41, 165, 219, 0.045)';
+          ctx.lineWidth = 1.25;
+          ctx.beginPath();
+          ctx.roundRect(chip.x, chip.y, chip.w, chip.h, 8);
+          ctx.fill();
+          ctx.stroke();
+
+          // Núcleo interno del chip
+          ctx.strokeStyle = 'rgba(41, 165, 219, 0.18)';
+          ctx.beginPath();
+          ctx.roundRect(chip.x + 14, chip.y + 14, chip.w - 28, chip.h - 28, 4);
+          ctx.stroke();
+
+          // Pines perimetrales
+          ctx.strokeStyle = 'rgba(16, 32, 62, 0.16)';
+          const pinStep = 16;
+          for (let px = chip.x + 16; px <= chip.x + chip.w - 16; px += pinStep) {
+            ctx.beginPath();
+            ctx.moveTo(px, chip.y);
+            ctx.lineTo(px, chip.y - 8);
+            ctx.moveTo(px, chip.y + chip.h);
+            ctx.lineTo(px, chip.y + chip.h + 8);
+            ctx.stroke();
+          }
+          for (let py = chip.y + 16; py <= chip.y + chip.h - 16; py += pinStep) {
+            ctx.beginPath();
+            ctx.moveTo(chip.x, py);
+            ctx.lineTo(chip.x - 8, py);
+            ctx.moveTo(chip.x + chip.w, py);
+            ctx.lineTo(chip.x + chip.w + 8, py);
+            ctx.stroke();
+          }
+        });
+
+        // 2. Pistas PCB y pads de soldadura
+        traces.forEach((trace) => {
+          ctx.beginPath();
+          ctx.moveTo(trace.pts[0].x, trace.pts[0].y);
+          for (let i = 1; i < trace.pts.length; i++) {
+            ctx.lineTo(trace.pts[i].x, trace.pts[i].y);
+          }
+          ctx.strokeStyle = trace.isCyan ? 'rgba(41, 165, 219, 0.22)' : 'rgba(16, 32, 62, 0.13)';
+          ctx.lineWidth = 1.4;
+          ctx.lineCap = 'round';
+          ctx.lineJoin = 'round';
+          ctx.stroke();
+
+          // Pads en extremos
+          const start = trace.pts[0];
+          const end = trace.pts[trace.pts.length - 1];
+          [start, end].forEach((node) => {
+            ctx.beginPath();
+            ctx.arc(node.x, node.y, 3.2, 0, Math.PI * 2);
+            ctx.fillStyle = '#FFFFFF';
+            ctx.fill();
+            ctx.lineWidth = 1.5;
+            ctx.strokeStyle = trace.isCyan ? 'rgba(41, 165, 219, 0.42)' : 'rgba(16, 32, 62, 0.26)';
+            ctx.stroke();
+          });
+        });
+
+        // 3. Pulsos de datos en movimiento
+        pulses.forEach((pulse) => {
+          pulse.progress += pulse.speed * dt;
+          if (pulse.progress > 1) pulse.progress -= 1;
+
+          const trace = traces[pulse.traceIdx];
+          if (!trace) return;
+
+          const head = pointAlongTrace(trace, pulse.progress);
+          const tailProgress = Math.max(0, pulse.progress - 0.09);
+          const tail = pointAlongTrace(trace, tailProgress);
+
+          // Estela luminosa
+          const grad = ctx.createLinearGradient(tail.x, tail.y, head.x, head.y);
+          if (pulse.isCyan) {
+            grad.addColorStop(0, 'rgba(41, 165, 219, 0)');
+            grad.addColorStop(1, 'rgba(41, 165, 219, 0.85)');
+          } else {
+            grad.addColorStop(0, 'rgba(16, 32, 62, 0)');
+            grad.addColorStop(1, 'rgba(16, 32, 62, 0.65)');
+          }
+
+          ctx.beginPath();
+          ctx.moveTo(tail.x, tail.y);
+          ctx.lineTo(head.x, head.y);
+          ctx.strokeStyle = grad;
+          ctx.lineWidth = 2.4;
+          ctx.stroke();
+
+          // Halo del pulso
+          const glow = ctx.createRadialGradient(head.x, head.y, 0.5, head.x, head.y, 10);
+          glow.addColorStop(0, pulse.isCyan ? 'rgba(41, 165, 219, 0.75)' : 'rgba(16, 32, 62, 0.55)');
+          glow.addColorStop(1, 'rgba(41, 165, 219, 0)');
+          ctx.fillStyle = glow;
+          ctx.beginPath();
+          ctx.arc(head.x, head.y, 10, 0, Math.PI * 2);
+          ctx.fill();
+
+          // Punto central nítido
+          ctx.fillStyle = pulse.isCyan ? '#29A5DB' : '#10203E';
+          ctx.beginPath();
+          ctx.arc(head.x, head.y, 2.3, 0, Math.PI * 2);
+          ctx.fill();
+        });
+
+        rafId = requestAnimationFrame(draw);
+      }
+
+      resize();
+      window.addEventListener('resize', resize);
+      rafId = requestAnimationFrame(draw);
+    }
+
+    /* -----------------------------------------------------------------------
+     * 9. INICIALIZACIÓN AL CARGAR LA PÁGINA
+     * --------------------------------------------------------------------- */
+    window.addEventListener('load', () => {
+      try {
+        renderQuoteControls();
+        renderRebuProducts('Todos');
+        renderRaeeCalculator();
+        initMicrochipCanvas();
+      } catch (err) {
+        console.error('Error al inicializar TeknoFix:', err);
+      }
+    });
+  </script>
+</body>
+</html>
